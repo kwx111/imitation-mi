@@ -458,6 +458,38 @@
         </div>
     </div>
 
+    <script src="js/products.js"></script>
     <script src="js/index.js"></script>
+    <script>
+        function getProductIdByName(name) {
+            if (typeof products !== 'undefined') {
+                var product = products.find(function(p) { return p.name === name; });
+                return product ? product.id : null;
+            }
+            return null;
+        }
+
+        function initProductCards() {
+            var productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(function(card) {
+                var productName = card.querySelector('.product-name');
+                if (productName) {
+                    var name = productName.textContent.trim();
+                    var productId = getProductIdByName(name);
+                    
+                    if (productId) {
+                        card.style.cursor = 'pointer';
+                        card.addEventListener('click', function() {
+                            window.location.href = 'product-detail.html?id=' + productId;
+                        });
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initProductCards();
+        });
+    </script>
 </body>
 </html>
