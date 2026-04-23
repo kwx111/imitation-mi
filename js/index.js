@@ -1,89 +1,96 @@
-var items = document.getElementsByClassName("item");
-var goProBtn = document.getElementById("goPro");
-var goNextBtn = document.getElementById("goNext");
-var point = document.getElementsByClassName("pointitem");
 var wrap = document.getElementsByClassName("wrap")[0];
-var index = 0;
-var autoPlayTimer = null;
-var isPlaying = true;
-
-var cleanAction = function(){
-    for(var i = 0; i<items.length;i++){
-        point[i].className = "pointitem";
-        items[i].className = "item";
-    }
-}
-
-var goIndex = function(){
-    cleanAction();
-    point[index].className = "pointitem active";
-    items[index].className = "item active";
-}
-var goNext = function(){
-    if(index < 4){
-        index++;
-    }else{
-        index = 0;
-    }
-    goIndex();
-}
-var goPro = function(){
-    if(index == 0){
-        index = 4;
-    }else{
-        index --;
-    }
-    goIndex();
-}
-goNextBtn.addEventListener('click',function(){
-    goNext();
-    resetAutoPlay();
-})
-goProBtn.addEventListener('click',function(){
-    goPro();
-    resetAutoPlay();
-})
-for(var i = 0 ;i<point.length; i++){
-    point[i].addEventListener('click',function(){
-        var points = this.getAttribute("data-index");
-        index = points;
-        goIndex();
-        resetAutoPlay();
-    })
-}
-
-function startAutoPlay() {
-    if (autoPlayTimer) return;
-    isPlaying = true;
-    autoPlayTimer = setInterval(function() {
-        if (isPlaying) {
-            goNext();
-        }
-    }, 4000);
-}
-
-function stopAutoPlay() {
-    isPlaying = false;
-}
-
-function resetAutoPlay() {
-    if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
-    }
-    startAutoPlay();
-}
 
 if (wrap) {
+    var items = document.getElementsByClassName("item");
+    var goProBtn = document.getElementById("goPro");
+    var goNextBtn = document.getElementById("goNext");
+    var point = document.getElementsByClassName("pointitem");
+    var index = 0;
+    var autoPlayTimer = null;
+    var isPlaying = true;
+
+    var cleanAction = function(){
+        for(var i = 0; i<items.length;i++){
+            point[i].className = "pointitem";
+            items[i].className = "item";
+        }
+    }
+
+    var goIndex = function(){
+        cleanAction();
+        point[index].className = "pointitem active";
+        items[index].className = "item active";
+    }
+    var goNext = function(){
+        if(index < 4){
+            index++;
+        }else{
+            index = 0;
+        }
+        goIndex();
+    }
+    var goPro = function(){
+        if(index == 0){
+            index = 4;
+        }else{
+            index --;
+        }
+        goIndex();
+    }
+    if (goNextBtn) {
+        goNextBtn.addEventListener('click',function(){
+            goNext();
+            resetAutoPlay();
+        })
+    }
+    if (goProBtn) {
+        goProBtn.addEventListener('click',function(){
+            goPro();
+            resetAutoPlay();
+        })
+    }
+    if (point && point.length > 0) {
+        for(var i = 0 ;i<point.length; i++){
+            point[i].addEventListener('click',function(){
+                var points = this.getAttribute("data-index");
+                index = points;
+                goIndex();
+                resetAutoPlay();
+            })
+        }
+    }
+
+    function startAutoPlay() {
+        if (autoPlayTimer) return;
+        isPlaying = true;
+        autoPlayTimer = setInterval(function() {
+            if (isPlaying) {
+                goNext();
+            }
+        }, 4000);
+    }
+
+    function stopAutoPlay() {
+        isPlaying = false;
+    }
+
+    function resetAutoPlay() {
+        if (autoPlayTimer) {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = null;
+        }
+        startAutoPlay();
+    }
+
     wrap.addEventListener('mouseenter', function() {
         stopAutoPlay();
     });
     wrap.addEventListener('mouseleave', function() {
         isPlaying = true;
     });
-}
 
-startAutoPlay();
+    startAutoPlay();
+}
 
 var search = document.getElementById("search");
 var searchBtn = document.getElementById("searchbtn");
@@ -253,16 +260,19 @@ document.addEventListener('DOMContentLoaded', function() {
 var itemcil = document.getElementById("item-chil");
 
 
-
-
 //主菜单及其子项
 var menu = document.getElementById("nav-list");
-var menuItems = menu.getElementsByClassName("nav-z");
 //子菜单及其子项
 var subMenu = document.getElementById("item-chil");
-var subMenuItems = subMenu.getElementsByClassName("item-children-list");
 
 function setMenu() {
+    if (!menu || !subMenu) return;
+    
+    var menuItems = menu.getElementsByClassName("nav-z");
+    var subMenuItems = subMenu.getElementsByClassName("item-children-list");
+    
+    if (!menuItems || !subMenuItems) return;
+    
     //遍历主菜单，绑定事件
     for (var i = 0; i<menuItems.length; i++)
     {
