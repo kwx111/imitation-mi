@@ -142,7 +142,7 @@
                 </ul>
             </div>
             <div class="header-search">
-                <form action="" class="search-form" id="search-form">
+                <form action="" class="search-form">
                     <label for="">站内搜索</label>
                     <input type="search" id="search" class="search-text"/>
                     <!--  -->
@@ -521,5 +521,36 @@
 
     <script src="js/products.js"></script>
     <script src="js/index.js"></script>
+    <script>
+        function getProductIdByName(name) {
+            if (typeof products !== 'undefined') {
+                var product = products.find(function(p) { return p.name === name; });
+                return product ? product.id : null;
+            }
+            return null;
+        }
+
+        function initProductLinks() {
+            var figures = document.querySelectorAll('.figure');
+            figures.forEach(function(figure) {
+                var figTitle = figure.querySelector('.figTitle');
+                if (figTitle) {
+                    var productName = figTitle.textContent.trim();
+                    var productId = getProductIdByName(productName);
+                    
+                    if (productId) {
+                        figure.style.cursor = 'pointer';
+                        figure.addEventListener('click', function() {
+                            window.location.href = 'product-detail.html?id=' + productId;
+                        });
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initProductLinks();
+        });
+    </script>
 </body>
 </html>

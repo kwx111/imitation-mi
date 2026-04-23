@@ -7,11 +7,6 @@ var index = 0;
 var autoPlayTimer = null;
 var isPlaying = true;
 
-var searchCarouselTimer = null;
-var currentProductIndex = 0;
-var isUserInput = false;
-var currentPlaceholder = '';
-
 var cleanAction = function(){
     for(var i = 0; i<items.length;i++){
         point[i].className = "pointitem";
@@ -93,120 +88,170 @@ startAutoPlay();
 var search = document.getElementById("search");
 var searchBtn = document.getElementById("searchbtn");
 var searchHot = document.getElementById("searchhot");
-var searchForm = document.getElementById("search-form");
+var searchForm = document.querySelector(".search-form");
 
-search.onblur = function(){
-    searchBtn.style.border="1px solid #e0e0e0";
-    searchHot.style.display="block";
-    if (search.value === '') {
-        isUserInput = false;
-        startSearchCarousel();
-    }
-}
-search.addEventListener('click',function(){
-    searchBtn.style.border="1px solid #ff6700";
-    searchBtn.style.borderLeft="none";
-    searchHot.style.display="none";
-})
+var searchPlaceholder = null;
+var carouselInterval = null;
+var currentProductIndex = 0;
+var isUserInput = false;
+var productsForCarousel = [];
 
-search.addEventListener('input', function() {
-    if (search.value !== '') {
-        isUserInput = true;
-        stopSearchCarousel();
+function initSearchCarousel() {
+    if (typeof products !== 'undefined' && products.length > 0) {
+        productsForCarousel = products;
     } else {
-        isUserInput = false;
-        startSearchCarousel();
+        productsForCarousel = [
+            {name: "小米10 Pro"},
+            {name: "小米10"},
+            {name: "小米CC9 Pro"},
+            {name: "Redmi K30 Pro"},
+            {name: "Redmi K30"},
+            {name: "小米电视4A 55英寸"},
+            {name: "RedmiBook 14"},
+            {name: "米家互联网空调C1"},
+            {name: "小米AIoT路由器 AX3600"},
+            {name: "Redmi小爱触屏音箱 8英寸"}
+        ];
     }
-});
 
-search.addEventListener('focus', function() {
-    searchHot.style.display="none";
-});
+    searchPlaceholder = document.getElementById("search-placeholder");
+    if (!searchPlaceholder && searchHot) {
+        searchPlaceholder = document.createElement("span");
+        searchPlaceholder.id = "search-placeholder";
+        searchPlaceholder.style.cssText = "color: #999; font-size: 12px;";
+        searchHot.innerHTML = '';
+        searchHot.appendChild(searchPlaceholder);
+    }
+
+    startSearchCarousel();
+}
 
 function startSearchCarousel() {
-    if (typeof products === 'undefined') return;
-    if (searchCarouselTimer) return;
-    
-    if (products.length === 0) return;
+    if (carouselInterval) {
+        clearInterval(carouselInterval);
+    }
     
     updateSearchPlaceholder();
-    searchCarouselTimer = setInterval(function() {
+    carouselInterval = setInterval(function() {
         if (!isUserInput) {
-            currentProductIndex = (currentProductIndex + 1) % products.length;
             updateSearchPlaceholder();
         }
     }, 2000);
 }
 
 function stopSearchCarousel() {
-    if (searchCarouselTimer) {
-        clearInterval(searchCarouselTimer);
-        searchCarouselTimer = null;
+    if (carouselInterval) {
+        clearInterval(carouselInterval);
+        carouselInterval = null;
     }
 }
 
 function updateSearchPlaceholder() {
-    if (typeof products === 'undefined') return;
-    if (products.length === 0) return;
-    
-    var product = products[currentProductIndex];
-    currentPlaceholder = product.name;
-    search.placeholder = currentPlaceholder;
-    search.style.color = '#b0b0b0';
-    search.style.fontSize = '12px';
+    if (searchPlaceholder && productsForCarousel.length > 0) {
+        searchPlaceholder.textContent = productsForCarousel[currentProductIndex].name;
+        currentProductIndex = (currentProductIndex + 1) % productsForCarousel.length;
+    }
 }
 
-function performSearch() {
-    var searchValue = search.value.trim();
-    
-    if (searchValue === '' && currentPlaceholder !== '') {
-        searchValue = currentPlaceholder;
+function getCurrentPlaceholderProduct() {
+    if (searchPlaceholder && searchPlaceholder.textContent) {
+        return searchPlaceholder.textContent.trim();
     }
-    
-    if (searchValue === '') {
-        return;
+    return null;
+}
+
+function searchProducts(keyword) {
+    if (typeof products !== 'undefined') {
+        if (!keyword || keyword.trim() === '') return products;
+        var lowerKeyword = keyword.toLowerCase();
+        return products.filter(function(p) { 
+            return p.name.toLowerCase().includes(lowerKeyword) || 
+                   p.category.toLowerCase().includes(lowerKeyword) ||
+                   p.description.toLowerCase().includes(lowerKeyword);
+        });
     }
-    
-    if (typeof products === 'undefined') {
-        alert('搜索功能暂时不可用');
-        return;
+    return [];
+}
+
+function findProductByName(name) {
+    if (typeof products !== 'undefined') {
+        return products.find(function(p) { 
+            return p.name === name; 
+        });
     }
-    
-    var exactProduct = getProductByName(searchValue);
-    if (exactProduct) {
-        window.location.href = 'product.html?name=' + encodeURIComponent(exactProduct.name);
-        return;
-    }
-    
-    var results = searchProducts(searchValue);
-    if (results.length > 0) {
-        window.location.href = 'product.html?name=' + encodeURIComponent(results[0].name);
+    return null;
+}
+
+function handleSearch() {
+    var userInput = search ? search.value.trim() : '';
+    var searchKeyword = '';
+
+    if (userInput) {
+        searchKeyword = userInput;
     } else {
-        alert('未找到相关商品，请尝试其他关键词');
+        searchKeyword = getCurrentPlaceholderProduct();
+    }
+
+    if (searchKeyword) {
+        if (!userInput) {
+            var product = findProductByName(searchKeyword);
+            if (product) {
+                window.location.href = 'product-detail.html?id=' + product.id;
+                return;
+            }
+        }
+        
+        window.location.href = 'product-detail.html?keyword=' + encodeURIComponent(searchKeyword);
     }
 }
 
-if (searchBtn) {
-    searchBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        performSearch();
+if (search) {
+    search.onblur = function(){
+        if (searchBtn) searchBtn.style.border="1px solid #e0e0e0";
+        isUserInput = this.value.trim() !== '';
+        if (!isUserInput && searchHot) {
+            searchHot.style.display="block";
+            startSearchCarousel();
+        }
+    };
+    
+    search.addEventListener('focus',function(){
+        if (searchBtn) {
+            searchBtn.style.border="1px solid #ff6700";
+            searchBtn.style.borderLeft="none";
+        }
+        if (searchHot) searchHot.style.display="none";
+        stopSearchCarousel();
+    });
+
+    search.addEventListener('input', function() {
+        isUserInput = this.value.trim() !== '';
+        if (isUserInput) {
+            stopSearchCarousel();
+        }
     });
 }
 
 if (searchForm) {
     searchForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        performSearch();
+        handleSearch();
+    });
+}
+
+if (searchBtn) {
+    searchBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        handleSearch();
     });
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    if (search && search.value === '') {
-        startSearchCarousel();
-    }
+    initSearchCarousel();
 });
 
 var itemcil = document.getElementById("item-chil");
+
 
 
 
