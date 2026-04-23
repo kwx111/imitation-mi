@@ -2,7 +2,10 @@ var items = document.getElementsByClassName("item");
 var goProBtn = document.getElementById("goPro");
 var goNextBtn = document.getElementById("goNext");
 var point = document.getElementsByClassName("pointitem");
+var wrap = document.getElementsByClassName("wrap")[0];
 var index = 0;
+var autoPlayTimer = null;
+var isPlaying = true;
 
 var cleanAction = function(){
     for(var i = 0; i<items.length;i++){
@@ -34,17 +37,53 @@ var goPro = function(){
 }
 goNextBtn.addEventListener('click',function(){
     goNext();
+    resetAutoPlay();
 })
 goProBtn.addEventListener('click',function(){
     goPro();
+    resetAutoPlay();
 })
 for(var i = 0 ;i<point.length; i++){
     point[i].addEventListener('click',function(){
         var points = this.getAttribute("data-index");
         index = points;
         goIndex();
+        resetAutoPlay();
     })
 }
+
+function startAutoPlay() {
+    if (autoPlayTimer) return;
+    isPlaying = true;
+    autoPlayTimer = setInterval(function() {
+        if (isPlaying) {
+            goNext();
+        }
+    }, 4000);
+}
+
+function stopAutoPlay() {
+    isPlaying = false;
+}
+
+function resetAutoPlay() {
+    if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+    }
+    startAutoPlay();
+}
+
+if (wrap) {
+    wrap.addEventListener('mouseenter', function() {
+        stopAutoPlay();
+    });
+    wrap.addEventListener('mouseleave', function() {
+        isPlaying = true;
+    });
+}
+
+startAutoPlay();
 
 var search = document.getElementById("search");
 var searchBtn = document.getElementById("searchbtn");
