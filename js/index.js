@@ -503,7 +503,47 @@ function initProductLinks() {
     });
 }
 
+function initThemeToggle() {
+    var themeToggle = document.getElementById('themeToggle');
+    var themeIcon = document.querySelector('.theme-icon');
+    
+    if (!themeToggle || !themeIcon) return;
+    
+    function getSavedTheme() {
+        return localStorage.getItem('mi_theme') || 'light';
+    }
+    
+    function saveTheme(theme) {
+        localStorage.setItem('mi_theme', theme);
+    }
+    
+    function applyTheme(theme) {
+        var html = document.documentElement;
+        
+        if (theme === 'dark') {
+            html.classList.add('dark-mode');
+            themeIcon.textContent = '☀️';
+            themeIcon.title = '切换到浅色模式';
+        } else {
+            html.classList.remove('dark-mode');
+            themeIcon.textContent = '🌙';
+            themeIcon.title = '切换到深色模式';
+        }
+    }
+    
+    var savedTheme = getSavedTheme();
+    applyTheme(savedTheme);
+    
+    themeToggle.addEventListener('click', function() {
+        var currentTheme = getSavedTheme();
+        var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(newTheme);
+        saveTheme(newTheme);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    initThemeToggle();
     updateLoginStatus();
     updateCartCount();
     updateCartMenu();
