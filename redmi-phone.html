@@ -246,6 +246,57 @@
             <div class="header-logo">
                 <a class="logo" href="index.html"></a>
             </div>
+            <div class="location-selector">
+                <div class="current-location" id="currentLocation">
+                    <span class="location-icon">📍</span>
+                    <span class="location-text">北京市</span>
+                    <span class="location-arrow">▼</span>
+                </div>
+                <div class="location-panel" id="locationPanel">
+                    <div class="location-panel-header">
+                        <h3>选择省份</h3>
+                        <span class="close-btn" id="closeLocationPanel">×</span>
+                    </div>
+                    <div class="location-panel-content">
+                        <ul class="province-list">
+                            <li class="province-item" data-province="北京市">北京市</li>
+                            <li class="province-item" data-province="天津市">天津市</li>
+                            <li class="province-item" data-province="河北省">河北省</li>
+                            <li class="province-item" data-province="山西省">山西省</li>
+                            <li class="province-item" data-province="内蒙古自治区">内蒙古自治区</li>
+                            <li class="province-item" data-province="辽宁省">辽宁省</li>
+                            <li class="province-item" data-province="吉林省">吉林省</li>
+                            <li class="province-item" data-province="黑龙江省">黑龙江省</li>
+                            <li class="province-item" data-province="上海市">上海市</li>
+                            <li class="province-item" data-province="江苏省">江苏省</li>
+                            <li class="province-item" data-province="浙江省">浙江省</li>
+                            <li class="province-item" data-province="安徽省">安徽省</li>
+                            <li class="province-item" data-province="福建省">福建省</li>
+                            <li class="province-item" data-province="江西省">江西省</li>
+                            <li class="province-item" data-province="山东省">山东省</li>
+                            <li class="province-item" data-province="河南省">河南省</li>
+                            <li class="province-item" data-province="湖北省">湖北省</li>
+                            <li class="province-item" data-province="湖南省">湖南省</li>
+                            <li class="province-item" data-province="广东省">广东省</li>
+                            <li class="province-item" data-province="广西壮族自治区">广西壮族自治区</li>
+                            <li class="province-item" data-province="海南省">海南省</li>
+                            <li class="province-item" data-province="重庆市">重庆市</li>
+                            <li class="province-item" data-province="四川省">四川省</li>
+                            <li class="province-item" data-province="贵州省">贵州省</li>
+                            <li class="province-item" data-province="云南省">云南省</li>
+                            <li class="province-item" data-province="西藏自治区">西藏自治区</li>
+                            <li class="province-item" data-province="陕西省">陕西省</li>
+                            <li class="province-item" data-province="甘肃省">甘肃省</li>
+                            <li class="province-item" data-province="青海省">青海省</li>
+                            <li class="province-item" data-province="宁夏回族自治区">宁夏回族自治区</li>
+                            <li class="province-item" data-province="新疆维吾尔自治区">新疆维吾尔自治区</li>
+                            <li class="province-item" data-province="台湾省">台湾省</li>
+                            <li class="province-item" data-province="香港特别行政区">香港特别行政区</li>
+                            <li class="province-item" data-province="澳门特别行政区">澳门特别行政区</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
             <div class="header-nav">
                 <ul class="nav-list" id="nav-list">
                     <li id="nav-item" class="nav-item nav-z">
@@ -286,6 +337,344 @@
                 <div id="searchhot" class="search-hot-word" style="display:block">
                     <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="item-children" id="item-chil">
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/mi10Pro.webp" alt="">
+                            <div class="figTitle">小米10 Pro</div>
+                            <p class="price">4999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/mi10.webp" alt="">
+                            <div class="figTitle">小米10</div>
+                            <p class="price">3999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9Pro.webp" alt="">
+                            <div class="figTitle">小米CC9 Pro</div>
+                            <p class="price">2599元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9Pro5G.webp" alt="">
+                            <div class="figTitle">小米CC9 Pro 5G</div>
+                            <p class="price">3699元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9.webp" alt="">
+                            <div class="figTitle">小米CC9</div>
+                            <p class="price">1499元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9e.webp" alt="">
+                            <div class="figTitle">小米CC9e</div>
+                            <p class="price">1299元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/Redmi30Pro.webp" alt="">
+                            <div class="figTitle">Redmi K30 Pro</div>
+                            <p class="price">2999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi30Pro1.webp" alt="">
+                            <div class="figTitle">Redmi K30Pro 变焦版</div>
+                            <p class="price">3799元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi30.webp" alt="">
+                            <div class="figTitle">Redmi k30</div>
+                            <p class="price">1699元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi305g.webp" alt="">
+                            <div class="figTitle">Redmi K30 5G</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/RedmiA8.webp" alt="">
+                            <div class="figTitle">Redmi A8</div>
+                            <p class="price">599元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redminote8.webp" alt="">
+                            <div class="figTitle">RedmiNote 8</div>
+                            <p class="price">899元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/Redmi 智能电视 MAX 98.webp" alt="">
+                            <div class="figTitle">Redmi 智能电视 MAX 98</div>
+                            <p class="price">19999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi 红米电视 70英寸.webp" alt="">
+                            <div class="figTitle">Redmi 红米电视 70英寸</div>
+                            <p class="price">3199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米壁画电视65.jpg" alt="">
+                            <div class="figTitle">小米壁画电视65英寸</div>
+                            <p class="price">6999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米全面屏电视E55A.jpg" alt="">
+                            <div class="figTitle">小米全面屏电视E55A</div>
+                            <p class="price">1799元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米电视4A.png" alt="">
+                            <div class="figTitle">小米电视4A 32英寸</div>
+                            <p class="price">699元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米电视4A 55英寸.jpg" alt="">
+                            <div class="figTitle">小米电视4A 55英寸</div>
+                            <p class="price">1699元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/RedmiBook 4199.webp" alt="">
+                            <div class="figTitle">RedmiBook</div>
+                            <p class="price">4199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米笔记本Pro 15 5499.png" alt="">
+                            <div class="figTitle">小米笔记本Pro 15</div>
+                            <p class="price">5499元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/RedmiBook 14 3999.webp" alt="">
+                            <div class="figTitle">RedmiBook 14</div>
+                            <p class="price">3999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/游戏本2019款 6999.webp" alt="">
+                            <div class="figTitle">游戏本2019款</div>
+                            <p class="price">6999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米笔记本15.6 3999.png" alt="">
+                            <div class="figTitle">小米笔记本15.6</div>
+                            <p class="price">3999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米笔记本Air 12.5 3299.png" alt="">
+                            <div class="figTitle">小米笔记本Air 12.5</div>
+                            <p class="price">3299元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/米家互联网空调C1（一级能效） 1999webp.webp" alt="">
+                            <div class="figTitle">米家互联网空调C1（一级能效）</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家互联网空调C1 1999.png" alt="">
+                            <div class="figTitle">米家互联网空调C1</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi全自动波轮洗衣机1A 8kg 779.jpg" alt="">
+                            <div class="figTitle">Redmi全自动波轮洗衣机1A 8kg</div>
+                            <p class="price">779元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家互联网洗烘一体机 1999.png" alt="">
+                            <div class="figTitle">米家互联网洗烘一体机</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家风冷对开门冰箱 483L 2299.webp" alt="">
+                            <div class="figTitle">米家风冷对开门冰箱 483L</div>
+                            <p class="price">2299元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家两门冰箱 160L 899.webp" alt="">
+                            <div class="figTitle">米家两门冰箱 160L</div>
+                            <p class="price">899元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/小米AIoT路由器 AX3600.webp" alt="">
+                            <div class="figTitle">小米AIoT路由器 AX3600</div>
+                            <p class="price">599元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi路由器AC2100.webp" alt="">
+                            <div class="figTitle">Redmi路由器AC2100</div>
+                            <p class="price">169元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器AC2100.webp" alt="">
+                            <div class="figTitle">小米路由器AC2100</div>
+                            <p class="price">229元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器 Mesh.jpg" alt="">
+                            <div class="figTitle">小米路由器 Mesh</div>
+                            <p class="price">999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器4A 千兆版.jpg" alt="">
+                            <div class="figTitle">小米路由器4A 千兆版</div>
+                            <p class="price">129元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器4C.jpg" alt="">
+                            <div class="figTitle">小米路由器4C</div>
+                            <p class="price">69元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/小米智能摄像机 云台版.jpg" alt="">
+                            <div class="figTitle">小米智能摄像机 云台版</div>
+                            <p class="price">179元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米小爱老师.jpg" alt="">
+                            <div class="figTitle">小米小爱老师</div>
+                            <p class="price">425元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米米家智能门锁.jpg" alt="">
+                            <div class="figTitle">小米米家智能门锁</div>
+                            <p class="price">1199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi小爱触屏音箱 8英寸.webp" alt="">
+                            <div class="figTitle">Redmi小爱触屏音箱 8英寸</div>
+                            <p class="price">349元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小爱触屏音箱.jpg" alt="">
+                            <div class="figTitle">小爱触屏音箱</div>
+                            <p class="price">199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi小爱音箱 Play.webp" alt="">
+                            <div class="figTitle">Redmi小爱音箱 Play</div>
+                            <p class="price">79元</p>
+                        </div>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
@@ -486,8 +875,65 @@
             });
         }
 
+        function initLocationSelector() {
+            var currentLocation = document.getElementById('currentLocation');
+            var locationPanel = document.getElementById('locationPanel');
+            var closeBtn = document.getElementById('closeLocationPanel');
+            var locationText = document.querySelector('.location-text');
+            var provinceItems = document.querySelectorAll('.province-item');
+            
+            if (!currentLocation || !locationPanel) return;
+            
+            currentLocation.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var selector = currentLocation.closest('.location-selector');
+                if (selector) {
+                    selector.classList.toggle('active');
+                }
+            });
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                });
+            }
+            
+            document.addEventListener('click', function(e) {
+                var selector = currentLocation.closest('.location-selector');
+                if (selector && !selector.contains(e.target)) {
+                    selector.classList.remove('active');
+                }
+            });
+            
+            provinceItems.forEach(function(item) {
+                item.addEventListener('click', function() {
+                    var province = this.getAttribute('data-province');
+                    if (locationText) {
+                        locationText.textContent = province;
+                    }
+                    
+                    provinceItems.forEach(function(i) {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                    
+                    console.log('已切换到省份: ' + province);
+                });
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             initProductCards();
+            initLocationSelector();
         });
     </script>
 </body>
