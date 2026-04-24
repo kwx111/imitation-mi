@@ -240,7 +240,7 @@ ul{
 }
 .header-nav{
     float: left;
-    width: 850px;
+    width: 720px;
     height: 100px;
 }
 
@@ -248,7 +248,7 @@ ul{
     position: relative;
     z-index: 10;
     float: left;
-    width: 850px;
+    width: 720px;
     height: 88px;
     padding: 12px 0 0 0;
     font-size: 16px;
@@ -261,7 +261,7 @@ ul{
 .site-category{
     position: absolute;
     top: 88px;
-    left: -55px;
+    left: 0;
     width: 234px;
     height: 460px;
     z-index: 50;
