@@ -260,10 +260,10 @@ document.addEventListener('DOMContentLoaded', function() {
 var itemcil = document.getElementById("item-chil");
 
 
-//主菜单及其子项
 var menu = document.getElementById("nav-list");
-//子菜单及其子项
 var subMenu = document.getElementById("item-chil");
+var hideTimeout = null;
+var currentActiveIndex = -1;
 
 function setMenu() {
     if (!menu || !subMenu) return;
@@ -273,40 +273,57 @@ function setMenu() {
     
     if (!menuItems || !subMenuItems) return;
     
-    //遍历主菜单，绑定事件
-    for (var i = 0; i<menuItems.length; i++)
-    {
-        //为每一个菜单项添加一个自定义的索引属性,因为for循环内的function用i全是最大值,无法具体索引到某一个节点
-        menuItems[i].setAttribute("data-index",i);
-        //鼠标滑过触发事件
-        menuItems[i].onmouseover = function () {
-            //显示子菜单
-            console.log("1");
-            subMenu.style.display = 'block';
-            //显示子菜单项
-            for (var j = 0; j < subMenuItems.length; j++){
-                subMenuItems[j].style.display = 'none';
-                
-                menuItems[j].style.background = 'none';
-            }
-            var idx = this.getAttribute("data-index");
-            subMenuItems[idx].style.display = 'block';
-        };
-
-        //鼠标离开整个主菜单触发事件
-        menu.onmouseout = function () {
-            //隐藏子菜单
-            subMenu.style.display = 'none';
-        };
-        //保证鼠标移动到子菜单上，离开主菜单时，子菜单不会消失
-        subMenu.onmouseover = function () {
-            this.style.display = 'block';
-        };
-        //鼠标离开子菜单时，子菜单消失
-        subMenu.onmouseout = function () {
-            this.style.display = 'none';
-        };
+    function showSubMenu(index) {
+        if (hideTimeout) {
+            clearTimeout(hideTimeout);
+            hideTimeout = null;
+        }
+        
+        subMenu.style.display = 'block';
+        currentActiveIndex = index;
+        
+        for (var j = 0; j < subMenuItems.length; j++) {
+            subMenuItems[j].style.display = 'none';
+        }
+        if (index >= 0 && index < subMenuItems.length) {
+            subMenuItems[index].style.display = 'block';
+        }
     }
+    
+    function hideSubMenu() {
+        hideTimeout = setTimeout(function() {
+            subMenu.style.display = 'none';
+            currentActiveIndex = -1;
+        }, 300);
+    }
+    
+    function cancelHide() {
+        if (hideTimeout) {
+            clearTimeout(hideTimeout);
+            hideTimeout = null;
+        }
+    }
+    
+    for (var i = 0; i < menuItems.length; i++) {
+        menuItems[i].setAttribute("data-index", i);
+        
+        menuItems[i].addEventListener('mouseenter', function() {
+            var idx = parseInt(this.getAttribute("data-index"));
+            showSubMenu(idx);
+        });
+        
+        menuItems[i].addEventListener('mouseleave', function() {
+            hideSubMenu();
+        });
+    }
+    
+    subMenu.addEventListener('mouseenter', function() {
+        cancelHide();
+    });
+    
+    subMenu.addEventListener('mouseleave', function() {
+        hideSubMenu();
+    });
 }
 setMenu();
 
