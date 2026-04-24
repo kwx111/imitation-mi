@@ -477,8 +477,35 @@ function handleAddToCart(productId, quantity) {
     return true;
 }
 
+function getProductIdByName(name) {
+    if (typeof products !== 'undefined') {
+        var product = products.find(function(p) { return p.name === name; });
+        return product ? product.id : null;
+    }
+    return null;
+}
+
+function initProductLinks() {
+    var figures = document.querySelectorAll('.figure');
+    figures.forEach(function(figure) {
+        var figTitle = figure.querySelector('.figTitle');
+        if (figTitle) {
+            var productName = figTitle.textContent.trim();
+            var productId = getProductIdByName(productName);
+            
+            if (productId) {
+                figure.style.cursor = 'pointer';
+                figure.addEventListener('click', function() {
+                    window.location.href = 'product-detail.html?id=' + productId;
+                });
+            }
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     updateLoginStatus();
     updateCartCount();
     updateCartMenu();
+    initProductLinks();
 });
