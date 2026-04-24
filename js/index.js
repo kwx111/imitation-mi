@@ -309,3 +309,159 @@ function setMenu() {
     }
 }
 setMenu();
+
+function getCurrentUser() {
+    var user = localStorage.getItem('mi_current_user');
+    return user ? JSON.parse(user) : null;
+}
+
+function logout() {
+    localStorage.removeItem('mi_current_user');
+    updateLoginStatus();
+}
+
+function updateLoginStatus() {
+    var user = getCurrentUser();
+    var loginLink = document.querySelector('.login-link');
+    var registerLink = document.querySelector('.register-link');
+    var userInfo = document.querySelector('.user-info');
+    
+    if (user) {
+        if (loginLink) loginLink.style.display = 'none';
+        if (registerLink) registerLink.style.display = 'none';
+        if (userInfo) {
+            userInfo.style.display = 'inline';
+            userInfo.innerHTML = '<span style="color: #ff6700;">' + user.username + '</span> | <a href="#" onclick="logout(); return false;" style="color: #b0b0b0;">退出</a>';
+        }
+    } else {
+        if (loginLink) loginLink.style.display = 'inline';
+        if (registerLink) registerLink.style.display = 'inline';
+        if (userInfo) userInfo.style.display = 'none';
+    }
+}
+
+function getCart() {
+    var cart = localStorage.getItem('mi_cart');
+    return cart ? JSON.parse(cart) : [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('mi_cart', JSON.stringify(cart));
+    updateCartCount();
+    updateCartMenu();
+}
+
+function addToCart(productId, quantity) {
+    quantity = quantity || 1;
+    var cart = getCart();
+    var existingItem = cart.find(function(item) { return item.productId === productId; });
+    
+    if (existingItem) {
+        existingItem.quantity += quantity;
+    } else {
+        cart.push({
+            productId: productId,
+            quantity: quantity
+        });
+    }
+    
+    saveCart(cart);
+    return true;
+}
+
+function removeFromCart(productId) {
+    var cart = getCart();
+    var newCart = cart.filter(function(item) { return item.productId !== productId; });
+    saveCart(newCart);
+}
+
+function updateCartCount() {
+    var cart = getCart();
+    var totalCount = cart.reduce(function(sum, item) { return sum + item.quantity; }, 0);
+    var countElements = document.querySelectorAll('#cart-count, .topbar-cart .a-menu span');
+    
+    countElements.forEach(function(el) {
+        el.textContent = '(' + totalCount + ')';
+    });
+}
+
+function getProductById(id) {
+    if (typeof products !== 'undefined') {
+        return products.find(function(p) { return p.id === parseInt(id); });
+    }
+    return null;
+}
+
+function updateCartMenu() {
+    var cartMenu = document.querySelector('.cart-menu');
+    if (!cartMenu) return;
+    
+    var cart = getCart();
+    var cartMenuContent = '';
+    
+    if (cart.length === 0) {
+        cartMenuContent = '<p style="padding: 30px 0; text-align: center; color: #b0b0b0; font-size: 14px;">购物车为空，快去选购吧</p>';
+    } else {
+        var totalPrice = 0;
+        cartMenuContent = '<div style="max-height: 300px; overflow-y: auto; padding: 10px 20px;">';
+        
+        cart.forEach(function(item) {
+            var product = getProductById(item.productId);
+            if (product) {
+                var itemTotal = product.price * item.quantity;
+                totalPrice += itemTotal;
+                cartMenuContent += `
+                    <div style="display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #e0e0e0;">
+                        <a href="product-detail.html?id=${product.id}" style="display: block; width: 50px; height: 50px; margin-right: 10px;">
+                            <img src="${product.image}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: contain;">
+                        </a>
+                        <div style="flex: 1; min-width: 0;">
+                            <a href="product-detail.html?id=${product.id}" style="display: block; font-size: 12px; color: #333; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px;">
+                                ${product.name}
+                            </a>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #ff6700;">¥${product.price} × ${item.quantity}</span>
+                                <span style="font-size: 12px; color: #ff6700; font-weight: bold;">¥${itemTotal}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+        
+        cartMenuContent += '</div>';
+        cartMenuContent += `
+            <div style="padding: 15px 20px; background-color: #fafafa;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span style="font-size: 12px; color: #757575;">共 ${cart.length} 件商品</span>
+                    <span style="font-size: 12px; color: #ff6700;">合计: <span style="font-size: 18px; font-weight: bold;">¥${totalPrice}</span></span>
+                </div>
+                <a href="cart.html" style="display: block; width: 100%; height: 36px; line-height: 36px; text-align: center; background-color: #ff6700; color: #fff; font-size: 14px; text-decoration: none; border-radius: 2px;">
+                    去购物车结算
+                </a>
+            </div>
+        `;
+    }
+    
+    cartMenu.innerHTML = cartMenuContent;
+}
+
+function handleAddToCart(productId, quantity) {
+    var user = getCurrentUser();
+    
+    if (!user) {
+        alert('请先登录后再添加商品到购物车');
+        window.location.href = 'login.html';
+        return false;
+    }
+    
+    addToCart(productId, quantity);
+    alert('已成功添加到购物车！');
+    return true;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateLoginStatus();
+    updateCartCount();
+    updateCartMenu();
+});
