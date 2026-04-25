@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .cart-section {
+            background-color: #f5f5f5;
+            padding: 20px 0 60px;
+            min-height: 400px;
+        }
+        .cart-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .cart-empty {
+            background-color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cart-empty-icon {
+            font-size: 100px;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        .cart-empty-text {
+            font-size: 24px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        .cart-empty-btn {
+            display: inline-block;
+            padding: 12px 40px;
+            background-color: #ff6700;
+            color: #fff;
+            font-size: 16px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .cart-empty-btn:hover {
+            background-color: #f25807;
+        }
+        .cart-list {
+            background-color: #fff;
+        }
+        .cart-header {
+            display: flex;
+            padding: 15px 26px;
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #424242;
+        }
+        .cart-header-item {
+            text-align: center;
+        }
+        .cart-header-item.col-check { width: 110px; text-align: left; }
+        .cart-header-item.col-img { width: 120px; }
+        .cart-header-item.col-name { width: 380px; text-align: left; }
+        .cart-header-item.col-price { width: 140px; }
+        .cart-header-item.col-num { width: 150px; }
+        .cart-header-item.col-total { width: 120px; }
+        .cart-header-item.col-action { width: 80px; }
+        
+        .cart-item {
+            display: flex;
+            padding: 15px 26px;
+            border-bottom: 1px solid #e0e0e0;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        .cart-item:hover {
+            background-color: #fafafa;
+        }
+        .cart-item-col {
+            text-align: center;
+        }
+        .cart-item-col.col-check { width: 110px; text-align: left; }
+        .cart-item-col.col-img { width: 120px; }
+        .cart-item-col.col-name { width: 380px; text-align: left; }
+        .cart-item-col.col-price { width: 140px; color: #ff6700; }
+        .cart-item-col.col-num { width: 150px; }
+        .cart-item-col.col-total { width: 120px; color: #ff6700; font-weight: bold; }
+        .cart-item-col.col-action { width: 80px; }
+        
+        .cart-item-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            display: block;
+            margin: 0 auto;
+        }
+        .cart-item-name {
+            font-size: 18px;
+            color: #424242;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+        .cart-item-name:hover {
+            color: #ff6700;
+        }
+        .cart-item-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-top: 5px;
+        }
+        .quantity-selector {
+            display: flex;
+            justify-content: center;
+        }
+        .quantity-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid #e0e0e0;
+            background-color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .quantity-btn:hover {
+            background-color: #f5f5f5;
+        }
+        .quantity-input {
+            width: 72px;
+            height: 38px;
+            border: 1px solid #e0e0e0;
+            border-left: none;
+            border-right: none;
+            text-align: center;
+            font-size: 16px;
+            color: #424242;
+        }
+        .delete-btn {
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 16px;
+            color: #757575;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        .delete-btn:hover {
+            background-color: #e53935;
+            color: #fff;
+        }
+        .cart-footer {
+            background-color: #fff;
+            margin-top: 20px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        .cart-footer-left {
+            font-size: 14px;
+            color: #757575;
+        }
+        .cart-footer-left .cart-count {
+            color: #ff6700;
+            margin: 0 5px;
+        }
+        .cart-footer-right {
+            display: flex;
+            align-items: center;
+        }
+        .cart-total-price {
+            font-size: 14px;
+            color: #757575;
+            margin-right: 20px;
+        }
+        .cart-total-price .total-price {
+            font-size: 30px;
+            color: #ff6700;
+            font-weight: bold;
+        }
+        .checkout-btn {
+            width: 200px;
+            height: 50px;
+            background-color: #ff6700;
+            color: #fff;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .checkout-btn:hover {
+            background-color: #f25807;
+        }
+        .checkout-btn:disabled {
+            background-color: #b0b0b0;
+            cursor: not-allowed;
+        }
+        .select-all-checkbox {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="cart.html">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span id="cart-count">(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="login.html" class="login-link">登录</a><span class="sep">|</span>
+                <a href="register.html" class="register-link">注册</a><span class="sep">|</span>
+                <a href="" class="user-info" style="display:none;">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="about-xiaomi.html">关于小米</a>
+        <span class="sep">/</span>
+        <span>我的购物车</span>
+    </div>
+
+    <div class="cart-section">
+        <div class="cart-container">
+            <div id="cart-empty" class="cart-empty" style="display:none;">
+                <div class="cart-empty-icon">
+                    <i class="iconfont">&#xe607;</i>
+                </div>
+                <p class="cart-empty-text">购物车为空，快去选购吧</p>
+                <a href="index.html" class="cart-empty-btn">去逛逛</a>
+            </div>
+            
+            <div id="cart-content">
+                <div class="cart-list">
+                    <div class="cart-header">
+                        <div class="cart-header-item col-check">
+                            <input type="checkbox" id="select-all" class="select-all-checkbox" checked>
+                            <label for="select-all">全选</label>
+                        </div>
+                        <div class="cart-header-item col-img">商品图片</div>
+                        <div class="cart-header-item col-name">商品名称</div>
+                        <div class="cart-header-item col-price">单价</div>
+                        <div class="cart-header-item col-num">数量</div>
+                        <div class="cart-header-item col-total">小计</div>
+                        <div class="cart-header-item col-action">操作</div>
+                    </div>
+                    <div id="cart-items"></div>
+                </div>
+                
+                <div class="cart-footer">
+                    <div class="cart-footer-left">
+                        <input type="checkbox" id="select-all-bottom" class="select-all-checkbox" checked>
+                        <label for="select-all-bottom">全选</label>
+                        <span style="margin-left: 20px;">已选择 <span id="selected-count" class="cart-count">0</span> 件商品</span>
+                    </div>
+                    <div class="cart-footer-right">
+                        <div class="cart-total-price">
+                            合计：<span class="total-price">¥<span id="total-price">0</span></span>
+                        </div>
+                        <button class="checkout-btn" id="checkout-btn">去结算</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - 小米10、小米CC9、Redmi Note 8，小米电视官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        function getCart() {
+            var cart = localStorage.getItem('mi_cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('mi_cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function getProductById(id) {
+            return products.find(function(p) { return p.id === parseInt(id); });
+        }
+
+        function getTotalCount() {
+            var cart = getCart();
+            return cart.reduce(function(sum, item) { return sum + item.quantity; }, 0);
+        }
+
+        function updateCartCount() {
+            var cartCount = getTotalCount();
+            var countElement = document.getElementById('cart-count');
+            if (countElement) {
+                countElement.textContent = '(' + cartCount + ')';
+            }
+        }
+
+        function renderCart() {
+            var cart = getCart();
+            var cartEmpty = document.getElementById('cart-empty');
+            var cartContent = document.getElementById('cart-content');
+            var cartItems = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartEmpty.style.display = 'block';
+                cartContent.style.display = 'none';
+                return;
+            }
+            
+            cartEmpty.style.display = 'none';
+            cartContent.style.display = 'block';
+            
+            var html = '';
+            cart.forEach(function(item, index) {
+                var product = getProductById(item.productId);
+                if (product) {
+                    var itemTotal = product.price * item.quantity;
+                    html += `
+                        <div class="cart-item" data-index="${index}" data-id="${item.productId}">
+                            <div class="cart-item-col col-check">
+                                <input type="checkbox" class="cart-item-checkbox" checked data-index="${index}">
+                            </div>
+                            <div class="cart-item-col col-img">
+                                <a href="product-detail.html?id=${product.id}">
+                                    <img src="${product.image}" alt="${product.name}" class="cart-item-img">
+                                </a>
+                            </div>
+                            <div class="cart-item-col col-name">
+                                <a href="product-detail.html?id=${product.id}" class="cart-item-name">${product.name}</a>
+                                <p class="cart-item-desc">${product.description}</p>
+                            </div>
+                            <div class="cart-item-col col-price">¥${product.price}</div>
+                            <div class="cart-item-col col-num">
+                                <div class="quantity-selector">
+                                    <button class="quantity-btn minus-btn" data-index="${index}">-</button>
+                                    <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                                    <button class="quantity-btn plus-btn" data-index="${index}">+</button>
+                                </div>
+                            </div>
+                            <div class="cart-item-col col-total">¥${itemTotal}</div>
+                            <div class="cart-item-col col-action">
+                                <span class="delete-btn" data-index="${index}">×</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            cartItems.innerHTML = html;
+            
+            bindCartEvents();
+            updateTotalPrice();
+        }
+
+        function bindCartEvents() {
+            document.querySelectorAll('.minus-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var index = parseInt(this.getAttribute('data-index'));
+                    var cart = getCart();
+                    if (cart[index].quantity > 1) {
+                        cart[index].quantity--;
+                        saveCart(cart);
+                        renderCart();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.plus-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var index = parseInt(this.getAttribute('data-index'));
+                    var cart = getCart();
+                    if (cart[index].quantity < 99) {
+                        cart[index].quantity++;
+                        saveCart(cart);
+                        renderCart();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var index = parseInt(this.getAttribute('data-index'));
+                    if (confirm('确定要删除该商品吗？')) {
+                        var cart = getCart();
+                        cart.splice(index, 1);
+                        saveCart(cart);
+                        renderCart();
+                    }
+                });
+            });
+            
+            var selectAllTop = document.getElementById('select-all');
+            var selectAllBottom = document.getElementById('select-all-bottom');
+            
+            function syncSelectAll() {
+                var isChecked = this.checked;
+                selectAllTop.checked = isChecked;
+                selectAllBottom.checked = isChecked;
+                document.querySelectorAll('.cart-item-checkbox').forEach(function(cb) {
+                    cb.checked = isChecked;
+                });
+                updateTotalPrice();
+            }
+            
+            if (selectAllTop) selectAllTop.addEventListener('change', syncSelectAll);
+            if (selectAllBottom) selectAllBottom.addEventListener('change', syncSelectAll);
+            
+            document.querySelectorAll('.cart-item-checkbox').forEach(function(cb) {
+                cb.addEventListener('change', function() {
+                    var allChecked = Array.from(document.querySelectorAll('.cart-item-checkbox')).every(function(c) { return c.checked; });
+                    var noneChecked = Array.from(document.querySelectorAll('.cart-item-checkbox')).every(function(c) { return !c.checked; });
+                    selectAllTop.checked = allChecked;
+                    selectAllBottom.checked = allChecked;
+                    updateTotalPrice();
+                });
+            });
+        }
+
+        function updateTotalPrice() {
+            var cart = getCart();
+            var checkedCheckboxes = document.querySelectorAll('.cart-item-checkbox:checked');
+            var totalPrice = 0;
+            var selectedCount = 0;
+            
+            checkedCheckboxes.forEach(function(cb) {
+                var index = parseInt(cb.getAttribute('data-index'));
+                var item = cart[index];
+                var product = getProductById(item.productId);
+                if (product) {
+                    totalPrice += product.price * item.quantity;
+                    selectedCount += item.quantity;
+                }
+            });
+            
+            document.getElementById('total-price').textContent = totalPrice;
+            document.getElementById('selected-count').textContent = selectedCount;
+            
+            var checkoutBtn = document.getElementById('checkout-btn');
+            checkoutBtn.disabled = selectedCount === 0;
+        }
+
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            var selectedCount = parseInt(document.getElementById('selected-count').textContent);
+            if (selectedCount === 0) {
+                alert('请选择要结算的商品');
+                return;
+            }
+            alert('结算功能即将上线，敬请期待！');
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+        });
+    </script>
+
+    <!-- Fixed Sidebar for New User Registration -->
+    <div class="fixed-sidebar" id="fixedSidebar">
+        <div class="sidebar-inner">
+            <div class="sidebar-icon">🎁</div>
+            <div class="sidebar-content">
+                <div class="sidebar-title">新人注册有礼</div>
+                <div class="sidebar-desc">注册即享100元新人礼包</div>
+                <a href="register.html" class="sidebar-btn">立即注册</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
