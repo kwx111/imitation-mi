@@ -89,6 +89,7 @@ ul{
 .site-header{
     height: 100px;
     z-index: 20;
+    border-bottom: 1px solid #e0e0e0;
 }
 .site-header .container{
     width: 1226px;
@@ -429,6 +430,9 @@ ul{
     position: absolute;
     width: 1226px;
     height: 460px;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
 }
 .item_a{
     display: block;
@@ -436,7 +440,6 @@ ul{
 }
 .item:nth-child(1){
     background: url(../images/wrap1.webp);
-    z-index: 1;
 }
 .item:nth-child(2){
     background: url(../images/wrap2.webp);
@@ -450,7 +453,8 @@ ul{
 .item:nth-child(5){
     background: url(../images/wrap5.jpg) ;
 }
-.active{
+.item.active{
+    opacity: 1;
     z-index: 2;
 }
 

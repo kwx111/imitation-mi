@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米手机 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .page-banner {
+            background-color: #f5f5f5;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .page-banner p {
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .product-section {
+            background-color: #f5f5f5;
+            padding: 20px 0 60px;
+        }
+        .product-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6700;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .product-card {
+            width: 296px;
+            height: 380px;
+            background-color: #fff;
+            margin-bottom: 14px;
+            padding: 20px 0;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .product-card .flag {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 20px;
+            font-size: 12px;
+            line-height: 20px;
+            color: #fff;
+        }
+        .product-card .flag.new {
+            background-color: #83c44e;
+        }
+        .product-card .flag.hot {
+            background-color: #e53935;
+        }
+        .product-card .flag.sale {
+            background-color: #ff6700;
+        }
+        .product-card img {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 18px;
+        }
+        .product-card .product-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .product-card .product-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+        }
+        .product-card .product-price {
+            font-size: 14px;
+            color: #ff6700;
+        }
+        .product-card .product-price del {
+            color: #b0b0b0;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .product-card .review-count {
+            font-size: 12px;
+            color: #757575;
+            margin-top: 5px;
+        }
+        .feature-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .feature-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .feature-item {
+            width: 296px;
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item i {
+            font-size: 48px;
+            color: #ff6700;
+            margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            font-size: 12px;
+            color: #616161;
+            line-height: 1.8;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        .nav-item.current .link {
+            color: #ff6700 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span>(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="">登录</a><span class="sep">|</span>
+                <a href="">注册</a><span class="sep">|</span>
+                <a href="">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z current">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <a href="" class="hot-left">小米9 Pro 5G</a>
+                    <a href="" class="hot-right">Redmi Note 8</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">/</span>
+        <span>小米手机</span>
+    </div>
+
+    <div class="page-banner">
+        <h1>小米手机</h1>
+        <p>探索未来科技，体验极致性能</p>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">热门推荐</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/mi10Pro.webp" alt="小米10 Pro">
+                    <h3 class="product-name">小米10 Pro</h3>
+                    <p class="product-desc">骁龙865处理器 | 1亿像素 | 50倍变焦</p>
+                    <p class="product-price">4999元</p>
+                    <p class="review-count">已有 12580 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag hot">热门</div>
+                    <img src="images/mi10.webp" alt="小米10">
+                    <h3 class="product-name">小米10</h3>
+                    <p class="product-desc">骁龙865处理器 | 1亿像素 | 30W快充</p>
+                    <p class="product-price">3999元</p>
+                    <p class="review-count">已有 28650 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag sale">特惠</div>
+                    <img src="images/micc9Pro.webp" alt="小米CC9 Pro">
+                    <h3 class="product-name">小米CC9 Pro</h3>
+                    <p class="product-desc">1亿像素主摄 | 五摄四闪 | 5260mAh</p>
+                    <p class="product-price">2599元 <del>2799元</del></p>
+                    <p class="review-count">已有 18920 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/micc9Pro5G.webp" alt="小米CC9 Pro 5G">
+                    <h3 class="product-name">小米CC9 Pro 5G</h3>
+                    <p class="product-desc">双模5G | 1亿像素 | 超级夜景</p>
+                    <p class="product-price">3699元</p>
+                    <p class="review-count">已有 8560 人评价</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">全部小米手机</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/mi10Pro.webp" alt="小米10 Pro">
+                    <h3 class="product-name">小米10 Pro</h3>
+                    <p class="product-desc">骁龙865处理器 | 1亿像素</p>
+                    <p class="product-price">4999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/mi10.webp" alt="小米10">
+                    <h3 class="product-name">小米10</h3>
+                    <p class="product-desc">骁龙865处理器 | 1亿像素</p>
+                    <p class="product-price">3999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/micc9Pro.webp" alt="小米CC9 Pro">
+                    <h3 class="product-name">小米CC9 Pro</h3>
+                    <p class="product-desc">1亿像素主摄 | 五摄四闪</p>
+                    <p class="product-price">2599元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/micc9Pro5G.webp" alt="小米CC9 Pro 5G">
+                    <h3 class="product-name">小米CC9 Pro 5G</h3>
+                    <p class="product-desc">双模5G | 1亿像素</p>
+                    <p class="product-price">3699元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/micc9.webp" alt="小米CC9">
+                    <h3 class="product-name">小米CC9</h3>
+                    <p class="product-desc">索尼4800万 | 3200万自拍</p>
+                    <p class="product-price">1499元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/micc9e.webp" alt="小米CC9e">
+                    <h3 class="product-name">小米CC9e</h3>
+                    <p class="product-desc">索尼4800万 | 4030mAh大电池</p>
+                    <p class="product-price">1299元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/mi10Pro.webp" alt="小米10 至尊纪念版">
+                    <h3 class="product-name">小米10 至尊纪念版</h3>
+                    <p class="product-desc">120倍变焦 | 120W快充</p>
+                    <p class="product-price">5299元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/mi10.webp" alt="小米10 青春版">
+                    <h3 class="product-name">小米10 青春版</h3>
+                    <p class="product-desc">50倍潜望式变焦 | 双模5G</p>
+                    <p class="product-price">2099元起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feature-section">
+        <div class="feature-container">
+            <h2 class="section-title">为什么选择小米手机</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="iconfont">⚡</i>
+                    <h3>极致性能</h3>
+                    <p>搭载最新旗舰处理器，性能强劲，运行流畅，无论是游戏还是日常使用都能轻松应对。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">📷</i>
+                    <h3>专业影像</h3>
+                    <p>1亿像素超清主摄，支持多种拍照模式，无论是白天还是夜晚都能拍出精彩照片。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🔋</i>
+                    <h3>超长续航</h3>
+                    <p>大容量电池搭配快充技术，让您摆脱电量焦虑，享受无忧的移动体验。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">💎</i>
+                    <h3>匠心品质</h3>
+                    <p>精湛工艺打造，每一个细节都经过精心打磨，带来卓越的手感和视觉体验。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - 小米10、小米CC9、Redmi Note 8，小米电视官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>

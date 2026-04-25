@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米笔记本 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .page-banner p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+        }
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .product-section {
+            background-color: #f5f5f5;
+            padding: 20px 0 60px;
+        }
+        .product-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6700;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .product-card {
+            width: 296px;
+            height: 420px;
+            background-color: #fff;
+            margin-bottom: 14px;
+            padding: 20px 0;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .product-card .flag {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 20px;
+            font-size: 12px;
+            line-height: 20px;
+            color: #fff;
+        }
+        .product-card .flag.new {
+            background-color: #83c44e;
+        }
+        .product-card .flag.hot {
+            background-color: #e53935;
+        }
+        .product-card .flag.sale {
+            background-color: #ff6700;
+        }
+        .product-card img {
+            width: 220px;
+            height: 160px;
+            margin-bottom: 18px;
+            object-fit: contain;
+        }
+        .product-card .product-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .product-card .product-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .product-card .product-price {
+            font-size: 14px;
+            color: #ff6700;
+        }
+        .product-card .product-price del {
+            color: #b0b0b0;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .product-card .review-count {
+            font-size: 12px;
+            color: #757575;
+            margin-top: 5px;
+        }
+        .product-card .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            color: #ff6700;
+            border: 1px solid #ff6700;
+            border-radius: 2px;
+            margin-right: 5px;
+        }
+        .feature-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .feature-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .feature-item {
+            width: 296px;
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item i {
+            font-size: 48px;
+            color: #9c27b0;
+            margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            font-size: 12px;
+            color: #616161;
+            line-height: 1.8;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        .nav-item.current .link {
+            color: #ff6700 !important;
+        }
+        .category-section {
+            background-color: #fff;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+        .category-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .category-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .category-card {
+            width: 390px;
+            height: 140px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+            border: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .category-card:hover {
+            border-color: #9c27b0;
+        }
+        .category-card .category-icon {
+            font-size: 40px;
+            margin-right: 20px;
+        }
+        .category-card .category-text h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .category-card .category-text p {
+            font-size: 12px;
+            color: #616161;
+        }
+        .specs-banner {
+            width: 1226px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #311b92 0%, #4527a0 100%);
+            padding: 30px 40px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .specs-banner .specs-item {
+            text-align: center;
+        }
+        .specs-banner .specs-item .specs-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .specs-banner .specs-item .specs-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span>(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="">登录</a><span class="sep">|</span>
+                <a href="">注册</a><span class="sep">|</span>
+                <a href="">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z current">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <a href="" class="hot-left">小米9 Pro 5G</a>
+                    <a href="" class="hot-right">Redmi Note 8</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">/</span>
+        <span>笔记本</span>
+    </div>
+
+    <div class="page-banner">
+        <h1>小米笔记本</h1>
+        <p>轻薄便携，强劲性能，移动办公与娱乐的完美选择</p>
+    </div>
+
+    <div class="category-section">
+        <div class="category-container">
+            <h2 class="section-title">产品系列</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">💎</div>
+                    <div class="category-text">
+                        <h3>小米笔记本Pro</h3>
+                        <p>专业性能，创作利器</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎮</div>
+                    <div class="category-text">
+                        <h3>小米游戏本</h3>
+                        <p>强悍性能，游戏利器</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">✨</div>
+                    <div class="category-text">
+                        <h3>RedmiBook</h3>
+                        <p>轻薄便携，超高性价比</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="specs-banner">
+        <div class="specs-item">
+            <div class="specs-value">第十代</div>
+            <div class="specs-label">英特尔酷睿处理器</div>
+        </div>
+        <div class="specs-item">
+            <div class="specs-value">MX350</div>
+            <div class="specs-label">独立显卡</div>
+        </div>
+        <div class="specs-item">
+            <div class="specs-value">16GB</div>
+            <div class="specs-label">高速内存</div>
+        </div>
+        <div class="specs-item">
+            <div class="specs-value">512GB</div>
+            <div class="specs-label">SSD固态硬盘</div>
+        </div>
+        <div class="specs-item">
+            <div class="specs-value">10小时</div>
+            <div class="specs-label">超长续航</div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">热门推荐</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="flag hot">热门</div>
+                    <img src="images/小米笔记本Pro 15 5499.png" alt="小米笔记本Pro 15">
+                    <h3 class="product-name">小米笔记本Pro 15</h3>
+                    <p class="product-desc">第十代英特尔酷睿i5 | MX350独立显卡<br>16GB内存 | 512GB SSD</p>
+                    <p class="product-price">5499元</p>
+                    <p class="review-count">已有 12580 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/RedmiBook 4199.webp" alt="RedmiBook">
+                    <h3 class="product-name">RedmiBook</h3>
+                    <p class="product-desc">第十代英特尔酷睿i7 | MX350独立显卡<br>16GB内存 | 512GB SSD</p>
+                    <p class="product-price">4199元</p>
+                    <p class="review-count">已有 8960 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag sale">特惠</div>
+                    <img src="images/RedmiBook 14 3999.webp" alt="RedmiBook 14">
+                    <h3 class="product-name">RedmiBook 14</h3>
+                    <p class="product-desc">第十代英特尔酷睿i5 | MX250独立显卡<br>8GB内存 | 512GB SSD</p>
+                    <p class="product-price">3999元 <del>4299元</del></p>
+                    <p class="review-count">已有 25680 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag hot">热门</div>
+                    <img src="images/游戏本2019款 6999.webp" alt="游戏本2019款">
+                    <h3 class="product-name">游戏本2019款</h3>
+                    <p class="product-desc">第九代英特尔酷睿i7 | RTX2060显卡<br>16GB内存 | 512GB SSD</p>
+                    <p class="product-price">6999元</p>
+                    <p class="review-count">已有 15860 人评价</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">小米笔记本Pro系列</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/小米笔记本Pro 15 5499.png" alt="小米笔记本Pro 15">
+                    <h3 class="product-name">小米笔记本Pro 15</h3>
+                    <p class="product-desc">i5-10210U | MX350 | 16GB | 512GB</p>
+                    <p class="product-price">5499元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米笔记本Air 12.5 3299.png" alt="小米笔记本Air 12.5">
+                    <h3 class="product-name">小米笔记本Air 12.5</h3>
+                    <p class="product-desc">第八代酷睿i5 | 8GB | 256GB SSD</p>
+                    <p class="product-price">3299元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米笔记本15.6 3999.png" alt="小米笔记本15.6">
+                    <h3 class="product-name">小米笔记本15.6</h3>
+                    <p class="product-desc">i5-8250U | MX110 | 8GB | 256GB</p>
+                    <p class="product-price">3999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米笔记本Pro 15 5499.png" alt="小米笔记本Pro 15增强版">
+                    <h3 class="product-name">小米笔记本Pro 15增强版</h3>
+                    <p class="product-desc">i7-10510U | MX350 | 16GB | 1TB</p>
+                    <p class="product-price">6999元起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">RedmiBook系列</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/RedmiBook 4199.webp" alt="RedmiBook">
+                    <h3 class="product-name">RedmiBook 16</h3>
+                    <p class="product-desc">16.1英寸全面屏 | 第十代酷睿 | MX350</p>
+                    <p class="product-price">4199元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/RedmiBook 14 3999.webp" alt="RedmiBook 14">
+                    <h3 class="product-name">RedmiBook 14</h3>
+                    <p class="product-desc">14英寸 | 第十代酷睿 | MX250</p>
+                    <p class="product-price">3999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米笔记本15.6 3999.png" alt="RedmiBook 14 锐龙版">
+                    <h3 class="product-name">RedmiBook 14 锐龙版</h3>
+                    <p class="product-desc">AMD锐龙5 | 8GB | 512GB SSD</p>
+                    <p class="product-price">2999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米笔记本Air 12.5 3299.png" alt="RedmiBook Air 13">
+                    <h3 class="product-name">RedmiBook Air 13</h3>
+                    <p class="product-desc">2.5K高分辨率 | 第十代酷睿 | 超轻薄</p>
+                    <p class="product-price">4599元起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">游戏本系列</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/游戏本2019款 6999.webp" alt="游戏本2019款">
+                    <h3 class="product-name">小米游戏本2019款</h3>
+                    <p class="product-desc">i7-9750H | RTX2060 | 16GB | 512GB</p>
+                    <p class="product-price">6999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/游戏本2019款 6999.webp" alt="游戏本2019款 i5版">
+                    <h3 class="product-name">小米游戏本2019款 i5版</h3>
+                    <p class="product-desc">i5-9300H | GTX1660Ti | 8GB | 512GB</p>
+                    <p class="product-price">5999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/游戏本2019款 6999.webp" alt="Redmi G 游戏本">
+                    <h3 class="product-name">Redmi G 游戏本</h3>
+                    <p class="product-desc">第十代酷睿 | GTX1650 | 16GB | 512GB</p>
+                    <p class="product-price">4999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/游戏本2019款 6999.webp" alt="Redmi G 游戏本高配版">
+                    <h3 class="product-name">Redmi G 游戏本高配版</h3>
+                    <p class="product-desc">i7-10750H | RTX2060 | 16GB | 512GB</p>
+                    <p class="product-price">6999元起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feature-section">
+        <div class="feature-container">
+            <h2 class="section-title">小米笔记本特色</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="iconfont">💻</i>
+                    <h3>强劲性能</h3>
+                    <p>搭载最新处理器和独立显卡，无论是办公还是娱乐，都能轻松应对，流畅运行各类软件和游戏。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">⚡</i>
+                    <h3>超长续航</h3>
+                    <p>大容量电池配合智能节电技术，全天候办公不再担心电量，随时随地保持高效状态。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🎨</i>
+                    <h3>精致外观</h3>
+                    <p>全金属机身，超薄设计，简约大气，每一个细节都经过精心打磨，彰显品质与品味。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🔌</i>
+                    <h3>丰富接口</h3>
+                    <p>配备全功能USB-C、HDMI、USB-A等多种接口，满足各种外接需求，扩展无限可能。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - 小米笔记本Pro、RedmiBook、小米游戏本，小米官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
