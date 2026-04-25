@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司简介 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="cart.html">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span id="cart-count">(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="login.html" class="login-link">登录</a><span class="sep">|</span>
+                <a href="register.html" class="register-link">注册</a><span class="sep">|</span>
+                <a href="" class="user-info" style="display:none;">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="location-selector">
+                <div class="current-location" id="currentLocation">
+                    <span class="location-icon">📍</span>
+                    <span class="location-text">北京市</span>
+                    <span class="location-arrow">▼</span>
+                </div>
+                <div class="location-panel" id="locationPanel">
+                    <div class="location-panel-header">
+                        <h3>选择省份</h3>
+                        <span class="close-btn" id="closeLocationPanel">×</span>
+                    </div>
+                    <div class="location-panel-content">
+                        <ul class="province-list">
+                            <li class="province-item" data-province="北京市">北京市</li>
+                            <li class="province-item" data-province="天津市">天津市</li>
+                            <li class="province-item" data-province="河北省">河北省</li>
+                            <li class="province-item" data-province="山西省">山西省</li>
+                            <li class="province-item" data-province="内蒙古自治区">内蒙古自治区</li>
+                            <li class="province-item" data-province="辽宁省">辽宁省</li>
+                            <li class="province-item" data-province="吉林省">吉林省</li>
+                            <li class="province-item" data-province="黑龙江省">黑龙江省</li>
+                            <li class="province-item" data-province="上海市">上海市</li>
+                            <li class="province-item" data-province="江苏省">江苏省</li>
+                            <li class="province-item" data-province="浙江省">浙江省</li>
+                            <li class="province-item" data-province="安徽省">安徽省</li>
+                            <li class="province-item" data-province="福建省">福建省</li>
+                            <li class="province-item" data-province="江西省">江西省</li>
+                            <li class="province-item" data-province="山东省">山东省</li>
+                            <li class="province-item" data-province="河南省">河南省</li>
+                            <li class="province-item" data-province="湖北省">湖北省</li>
+                            <li class="province-item" data-province="湖南省">湖南省</li>
+                            <li class="province-item" data-province="广东省">广东省</li>
+                            <li class="province-item" data-province="广西壮族自治区">广西壮族自治区</li>
+                            <li class="province-item" data-province="海南省">海南省</li>
+                            <li class="province-item" data-province="重庆市">重庆市</li>
+                            <li class="province-item" data-province="四川省">四川省</li>
+                            <li class="province-item" data-province="贵州省">贵州省</li>
+                            <li class="province-item" data-province="云南省">云南省</li>
+                            <li class="province-item" data-province="西藏自治区">西藏自治区</li>
+                            <li class="province-item" data-province="陕西省">陕西省</li>
+                            <li class="province-item" data-province="甘肃省">甘肃省</li>
+                            <li class="province-item" data-province="青海省">青海省</li>
+                            <li class="province-item" data-province="宁夏回族自治区">宁夏回族自治区</li>
+                            <li class="province-item" data-province="新疆维吾尔自治区">新疆维吾尔自治区</li>
+                            <li class="province-item" data-province="台湾省">台湾省</li>
+                            <li class="province-item" data-province="香港特别行政区">香港特别行政区</li>
+                            <li class="province-item" data-province="澳门特别行政区">澳门特别行政区</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li class="nav-item">
+                        <a class="link" href="index.html"><span>首页</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item current">
+                        <a class="link" href="about-xiaomi.html"><span>关于小米</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="item-children" id="item-chil">
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/mi10Pro.webp" alt="">
+                            <div class="figTitle">小米10 Pro</div>
+                            <p class="price">4999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/mi10.webp" alt="">
+                            <div class="figTitle">小米10</div>
+                            <p class="price">3999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9Pro.webp" alt="">
+                            <div class="figTitle">小米CC9 Pro</div>
+                            <p class="price">2599元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9Pro5G.webp" alt="">
+                            <div class="figTitle">小米CC9 Pro 5G</div>
+                            <p class="price">3699元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9.webp" alt="">
+                            <div class="figTitle">小米CC9</div>
+                            <p class="price">1499元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/micc9e.webp" alt="">
+                            <div class="figTitle">小米CC9e</div>
+                            <p class="price">1299元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/Redmi30Pro.webp" alt="">
+                            <div class="figTitle">Redmi K30 Pro</div>
+                            <p class="price">2999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi30Pro1.webp" alt="">
+                            <div class="figTitle">Redmi K30Pro 变焦版</div>
+                            <p class="price">3799元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi30.webp" alt="">
+                            <div class="figTitle">Redmi k30</div>
+                            <p class="price">1699元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi305g.webp" alt="">
+                            <div class="figTitle">Redmi K30 5G</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/RedmiA8.webp" alt="">
+                            <div class="figTitle">Redmi A8</div>
+                            <p class="price">599元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redminote8.webp" alt="">
+                            <div class="figTitle">RedmiNote 8</div>
+                            <p class="price">899元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/Redmi 智能电视 MAX 98.webp" alt="">
+                            <div class="figTitle">Redmi 智能电视 MAX 98</div>
+                            <p class="price">19999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi 红米电视 70英寸.webp" alt="">
+                            <div class="figTitle">Redmi 红米电视 70英寸</div>
+                            <p class="price">3199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米壁画电视65.jpg" alt="">
+                            <div class="figTitle">小米壁画电视65英寸</div>
+                            <p class="price">6999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米全面屏电视E55A.jpg" alt="">
+                            <div class="figTitle">小米全面屏电视E55A</div>
+                            <p class="price">1799元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米电视4A.png" alt="">
+                            <div class="figTitle">小米电视4A 32英寸</div>
+                            <p class="price">699元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米电视4A 55英寸.jpg" alt="">
+                            <div class="figTitle">小米电视4A 55英寸</div>
+                            <p class="price">1699元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/RedmiBook 4199.webp" alt="">
+                            <div class="figTitle">RedmiBook</div>
+                            <p class="price">4199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米笔记本Pro 15 5499.png" alt="">
+                            <div class="figTitle">小米笔记本Pro 15</div>
+                            <p class="price">5499元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/RedmiBook 14 3999.webp" alt="">
+                            <div class="figTitle">RedmiBook 14</div>
+                            <p class="price">3999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/游戏本2019款 6999.webp" alt="">
+                            <div class="figTitle">游戏本2019款</div>
+                            <p class="price">6999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米笔记本15.6 3999.png" alt="">
+                            <div class="figTitle">小米笔记本15.6</div>
+                            <p class="price">3999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米笔记本Air 12.5 3299.png" alt="">
+                            <div class="figTitle">小米笔记本Air 12.5</div>
+                            <p class="price">3299元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/米家互联网空调C1（一级能效） 1999webp.webp" alt="">
+                            <div class="figTitle">米家互联网空调C1（一级能效）</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家互联网空调C1 1999.png" alt="">
+                            <div class="figTitle">米家互联网空调C1</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi全自动波轮洗衣机1A 8kg 779.jpg" alt="">
+                            <div class="figTitle">Redmi全自动波轮洗衣机1A 8kg</div>
+                            <p class="price">779元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家互联网洗烘一体机 1999.png" alt="">
+                            <div class="figTitle">米家互联网洗烘一体机</div>
+                            <p class="price">1999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家风冷对开门冰箱 483L 2299.webp" alt="">
+                            <div class="figTitle">米家风冷对开门冰箱 483L</div>
+                            <p class="price">2299元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/米家两门冰箱 160L 899.webp" alt="">
+                            <div class="figTitle">米家两门冰箱 160L</div>
+                            <p class="price">899元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/小米AIoT路由器 AX3600.webp" alt="">
+                            <div class="figTitle">小米AIoT路由器 AX3600</div>
+                            <p class="price">599元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi路由器AC2100.webp" alt="">
+                            <div class="figTitle">Redmi路由器AC2100</div>
+                            <p class="price">169元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器AC2100.webp" alt="">
+                            <div class="figTitle">小米路由器AC2100</div>
+                            <p class="price">229元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器 Mesh.jpg" alt="">
+                            <div class="figTitle">小米路由器 Mesh</div>
+                            <p class="price">999元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器4A 千兆版.jpg" alt="">
+                            <div class="figTitle">小米路由器4A 千兆版</div>
+                            <p class="price">129元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米路由器4C.jpg" alt="">
+                            <div class="figTitle">小米路由器4C</div>
+                            <p class="price">69元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="item-children-list">
+            <div class="children">
+                <ul class="children-list">
+                    <li >
+                        <div class="figure">
+                            <img src="images/小米智能摄像机 云台版.jpg" alt="">
+                            <div class="figTitle">小米智能摄像机 云台版</div>
+                            <p class="price">179元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米小爱老师.jpg" alt="">
+                            <div class="figTitle">小米小爱老师</div>
+                            <p class="price">425元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小米米家智能门锁.jpg" alt="">
+                            <div class="figTitle">小米米家智能门锁</div>
+                            <p class="price">1199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi小爱触屏音箱 8英寸.webp" alt="">
+                            <div class="figTitle">Redmi小爱触屏音箱 8英寸</div>
+                            <p class="price">349元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/小爱触屏音箱.jpg" alt="">
+                            <div class="figTitle">小爱触屏音箱</div>
+                            <p class="price">199元</p>
+                        </div>
+                    </li>
+                    <li class="first">
+                        <div class="figure">
+                            <img src="images/Redmi小爱音箱 Play.webp" alt="">
+                            <div class="figTitle">Redmi小爱音箱 Play</div>
+                            <p class="price">79元</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="about-xiaomi.html" class="breadcrumb-item">关于小米</a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item active" id="aboutBreadcrumb">公司简介</span>
+        </div>
+    </div>
+    
+    <div class="about-section">
+        <div class="about-container">
+            <div class="about-nav">
+                <ul class="about-nav-list">
+                    <li class="about-nav-item" data-page="about-xiaomi">
+                        <a href="about-xiaomi.html" class="about-nav-link">关于小米</a>
+                    </li>
+                    <li class="about-nav-item active" data-page="company-profile">
+                        <a href="company-profile.html" class="about-nav-link">公司简介</a>
+                    </li>
+                    <li class="about-nav-item" data-page="team-management">
+                        <a href="team-management.html" class="about-nav-link">团队管理</a>
+                    </li>
+                    <li class="about-nav-item" data-page="xiaomi-culture">
+                        <a href="xiaomi-culture.html" class="about-nav-link">小米文化</a>
+                    </li>
+                    <li class="about-nav-item" data-page="about-us">
+                        <a href="about-us.html" class="about-nav-link">关于我们</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="about-content page-detail-content">
+                <div class="about-hero">
+                    <h1>公司简介</h1>
+                    <p>探索小米的发展历程与辉煌成就</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>公司概述</h2>
+                    <p>小米科技有限责任公司成立于2010年4月6日，是一家专注于高端智能手机、互联网电视以及智能家居生态链建设的创新型科技企业。</p>
+                    <p>小米公司创造了用互联网模式开发手机操作系统、发烧友参与开发改进的模式。小米还是继苹果、三星、华为之后第四家拥有手机芯片自研能力的科技公司。</p>
+                    <p>2018年7月9日，小米在香港主板上市，成为港交所实施同股不同权后第一家上市公司。2019年7月，小米首次进入《财富》世界500强排行榜，成为史上最年轻的上榜企业。</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>发展历程</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2010年</div>
+                            <div class="timeline-title">公司成立</div>
+                            <div class="timeline-desc">2010年4月6日，小米公司正式成立，由雷军带领的创始团队在北京开启了创业之旅。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2011年</div>
+                            <div class="timeline-title">首款手机发布</div>
+                            <div class="timeline-desc">2011年8月16日，小米手机1正式发布，1999元的定价震动了整个手机行业。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2014年</div>
+                            <div class="timeline-title">生态链战略启动</div>
+                            <div class="timeline-desc">小米开始投资和孵化生态链企业，构建智能家居生态系统，开启"米家"时代。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2016年</div>
+                            <div class="timeline-title">松果芯片发布</div>
+                            <div class="timeline-desc">小米发布自主研发的松果澎湃S1芯片，成为全球第四家拥有手机芯片自研能力的科技公司。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2018年</div>
+                            <div class="timeline-title">香港上市</div>
+                            <div class="timeline-desc">7月9日，小米在香港联交所主板上市，成为港交所首支同股不同权的股票。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2019年</div>
+                            <div class="timeline-title">进入世界500强</div>
+                            <div class="timeline-desc">小米首次登上《财富》世界500强榜单，位列468位，成为史上最年轻的上榜企业。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2020年</div>
+                            <div class="timeline-title">全球第三</div>
+                            <div class="timeline-desc">小米智能手机出货量跃居全球第三，市场份额达到13.1%，创历史新高。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2021年</div>
+                            <div class="timeline-title">宣布造车</div>
+                            <div class="timeline-desc">3月30日，小米正式宣布进军智能电动汽车行业，首期投资100亿元，预计未来10年投资额100亿美元。</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>业务范围</h2>
+                    <p>小米的业务范围涵盖多个领域，形成了以智能手机为核心，AIoT（人工智能+物联网）为两翼的业务布局。</p>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">📱</div>
+                            <h3>智能手机</h3>
+                            <p>小米手机、Redmi手机系列，覆盖高端旗舰到入门级全价位段</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">📺</div>
+                            <h3>智能电视</h3>
+                            <p>小米电视、Redmi电视，连续多年蝉联中国市场销量第一</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">💻</div>
+                            <h3>笔记本电脑</h3>
+                            <p>小米笔记本、RedmiBook系列，轻薄本与游戏本双产品线</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🏠</div>
+                            <h3>智能家居</h3>
+                            <p>米家生态链产品，覆盖生活电器、智能门锁、空气净化器等</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🎧</div>
+                            <h3>智能穿戴</h3>
+                            <p>小米手环、小米手表、真无线蓝牙耳机等可穿戴设备</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🚗</div>
+                            <h3>智能汽车</h3>
+                            <p>小米汽车，致力于打造智能电动汽车新生态</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🌐</div>
+                            <h3>互联网服务</h3>
+                            <p>MIUI操作系统、云服务、金融服务、有品电商等</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🔬</div>
+                            <h3>研发创新</h3>
+                            <p>芯片研发、5G技术、人工智能、机器人等前沿技术探索</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-footer-divider"></div>
+
+    <footer class="site-footer">
+        <div class="footer-service">
+            <ul class="footer-service-list">
+                <li class="footer-service-item">
+                    <a href="service.html" class="footer-service-link">
+                        <span class="footer-service-icon">📞</span>
+                        <span>预约维修服务</span>
+                    </a>
+                </li>
+                <li class="footer-service-item">
+                    <a href="service.html" class="footer-service-link">
+                        <span class="footer-service-icon">🔧</span>
+                        <span>7天无理由退货</span>
+                    </a>
+                </li>
+                <li class="footer-service-item">
+                    <a href="service.html" class="footer-service-link">
+                        <span class="footer-service-icon">📦</span>
+                        <span>15天免费换货</span>
+                    </a>
+                </li>
+                <li class="footer-service-item">
+                    <a href="service.html" class="footer-service-link">
+                        <span class="footer-service-icon">🚚</span>
+                        <span>满99元包邮</span>
+                    </a>
+                </li>
+                <li class="footer-service-item">
+                    <a href="service.html" class="footer-service-link">
+                        <span class="footer-service-icon">📍</span>
+                        <span>2000+售后网点</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-links clearfix">
+            <div class="footer-col">
+                <h3 class="footer-col-title">帮助中心</h3>
+                <ul class="footer-col-list">
+                    <li class="footer-col-item"><a href="service.html" class="footer-col-link">账户管理</a></li>
+                    <li class="footer-col-item"><a href="service.html" class="footer-col-link">购物指南</a></li>
+                    <li class="footer-col-item"><a href="service.html" class="footer-col-link">订单操作</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-col-title">服务支持</h3>
+                <ul class="footer-col-list">
+                    <li class="footer-col-item"><a href="service.html" class="footer-col-link">售后政策</a></li>
+                    <li class="footer-col-item"><a href="service.html" class="footer-col-link">自助服务</a></li>
+                    <li class="footer-col-item"><a href="service.html" class="footer-col-link">相关下载</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-col-title">线下门店</h3>
+                <ul class="footer-col-list">
+                    <li class="footer-col-item"><a href="about-xiaomi.html" class="footer-col-link">小米之家</a></li>
+                    <li class="footer-col-item"><a href="about-xiaomi.html" class="footer-col-link">服务网点</a></li>
+                    <li class="footer-col-item"><a href="about-xiaomi.html" class="footer-col-link">授权体验店</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-col-title">关于小米</h3>
+                <ul class="footer-col-list">
+                    <li class="footer-col-item"><a href="about-xiaomi.html" class="footer-col-link">了解小米</a></li>
+                    <li class="footer-col-item"><a href="company-profile.html" class="footer-col-link">公司简介</a></li>
+                    <li class="footer-col-item"><a href="team-management.html" class="footer-col-link">团队管理</a></li>
+                    <li class="footer-col-item"><a href="xiaomi-culture.html" class="footer-col-link">小米文化</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-col-title">关注我们</h3>
+                <ul class="footer-col-list">
+                    <li class="footer-col-item"><a href="community.html" class="footer-col-link">小米社区</a></li>
+                    <li class="footer-col-item"><a href="#" class="footer-col-link">MIUI论坛</a></li>
+                    <li class="footer-col-item"><a href="#" class="footer-col-link">米粉俱乐部</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <p class="footer-contact-phone">400-100-5678</p>
+                <p class="footer-contact-hours">周一至周日 8:00-18:00</p>
+                <a href="service.html" class="footer-contact-btn">联系客服</a>
+                <div class="footer-contact-social">
+                    <span>关注我们：</span>
+                    <div class="footer-social-icons">
+                        <a href="#" class="footer-social-icon">📱</a>
+                        <a href="#" class="footer-social-icon">💬</a>
+                        <a href="#" class="footer-social-icon">📺</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-container clearfix">
+            <div class="footer-bottom-logo"></div>
+            <div class="footer-bottom-text">
+                <div class="footer-bottom-sites">
+                    <a href="index.html">小米商城</a>
+                    <span class="sep">|</span>
+                    <a href="#" id="footer-miui">MIUI</a>
+                    <span class="sep">|</span>
+                    <a href="#" id="footer-iot">IoT</a>
+                    <span class="sep">|</span>
+                    <a href="#" id="footer-cloud">云服务</a>
+                    <span class="sep">|</span>
+                    <a href="#" id="footer-finance">金融</a>
+                    <span class="sep">|</span>
+                    <a href="#" id="footer-youpin">有品</a>
+                    <span class="sep">|</span>
+                    <a href="#" id="footer-xiaoai">小爱开放平台</a>
+                    <span class="sep">|</span>
+                    <a href="#" id="footer-enterprise">企业团购</a>
+                    <span class="sep">|</span>
+                    <a href="about-us.html">关于我们</a>
+                </div>
+                <div class="footer-info-links">
+                    <p>©mi.com 京ICP证110507号 京ICP备10046444号-1 京公网安备11010802020134号</p>
+                    <p>本网站数据来自网络，仅供学习交流使用，非商业用途。</p>
+                    <p>
+                        <a href="#" id="footer-certs">资质证照</a>
+                        <span class="sep">|</span>
+                        <a href="#" id="footer-agreements">协议规则</a>
+                        <span class="sep">|</span>
+                        <a href="#" id="footer-download">下载APP</a>
+                        <span class="sep">|</span>
+                        <a href="#" id="footer-location">选择地区</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="downloadModal" class="download-modal">
+        <div class="download-modal-content">
+            <span class="download-modal-close" id="downloadModalClose">&times;</span>
+            <h3 class="download-modal-title">扫码下载小米商城APP</h3>
+            <div class="download-modal-qrcode">📱</div>
+            <p class="download-modal-desc">
+                扫描二维码下载<br>
+                新用户专享礼包
+            </p>
+        </div>
+    </div>
+
+    <div id="locationModal" class="location-modal">
+        <div class="location-modal-content">
+            <span class="location-modal-close" id="locationModalClose">&times;</span>
+            <h3 class="location-modal-title">选择您所在的地区</h3>
+            <div class="location-modal-options">
+                <div class="location-modal-option" data-locale="zh-CN">
+                    <div class="location-modal-option-title">中国大陆</div>
+                    <div class="location-modal-option-desc">简体中文 · 人民币 (CNY)</div>
+                </div>
+                <div class="location-modal-option" data-locale="zh-HK">
+                    <div class="location-modal-option-title">香港特别行政区</div>
+                    <div class="location-modal-option-desc">繁體中文 · 港元 (HKD)</div>
+                </div>
+                <div class="location-modal-option" data-locale="zh-TW">
+                    <div class="location-modal-option-title">台湾地区</div>
+                    <div class="location-modal-option-desc">繁體中文 · 新台币 (TWD)</div>
+                </div>
+                <div class="location-modal-option" data-locale="en">
+                    <div class="location-modal-option-title">Global</div>
+                    <div class="location-modal-option-desc">English · USD (US Dollar)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="certsModal" class="certs-modal">
+        <div class="certs-modal-content">
+            <span class="certs-modal-close" id="certsModalClose">&times;</span>
+            <h3 class="certs-modal-title">资质证照</h3>
+            <ul class="certs-modal-list">
+                <li class="certs-modal-item">
+                    <div class="certs-modal-item-title">营业执照</div>
+                    <div class="certs-modal-item-desc">统一社会信用代码：911100005585216892</div>
+                </li>
+                <li class="certs-modal-item">
+                    <div class="certs-modal-item-title">ICP经营许可证</div>
+                    <div class="certs-modal-item-desc">京ICP证110507号</div>
+                </li>
+                <li class="certs-modal-item">
+                    <div class="certs-modal-item-title">ICP备案号</div>
+                    <div class="certs-modal-item-desc">京ICP备10046444号-1</div>
+                </li>
+                <li class="certs-modal-item">
+                    <div class="certs-modal-item-title">公安备案号</div>
+                    <div class="certs-modal-item-desc">京公网安备11010802020134号</div>
+                </li>
+                <li class="certs-modal-item">
+                    <div class="certs-modal-item-title">网络文化经营许可证</div>
+                    <div class="certs-modal-item-desc">京网文[2020]1602-128号</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="agreementsModal" class="agreements-modal">
+        <div class="agreements-modal-content">
+            <span class="agreements-modal-close" id="agreementsModalClose">&times;</span>
+            <h3 class="agreements-modal-title">协议规则</h3>
+            <div class="agreements-modal-section">
+                <h4>用户服务协议</h4>
+                <p>欢迎您使用小米商城服务。在使用小米商城服务之前，请您仔细阅读本服务协议。如果您对本协议的任何内容有疑问，请通过客服渠道咨询。</p>
+            </div>
+            <div class="agreements-modal-section">
+                <h4>隐私政策</h4>
+                <p>小米非常重视用户的隐私保护。我们将按照法律法规的要求，采取相应安全保护措施，尽力保护您的个人信息安全可控。</p>
+            </div>
+            <div class="agreements-modal-section">
+                <h4>支付方式说明</h4>
+                <p>小米商城支持多种支付方式，包括支付宝、微信支付、银联在线等。所有支付信息均通过加密通道传输，保障您的支付安全。</p>
+            </div>
+            <div class="agreements-modal-section">
+                <h4>退换货政策</h4>
+                <p>小米商城承诺为用户提供7天无理由退货、15天质量问题换货的售后服务。具体退换货规则请查看服务支持页面。</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        function initModalHandlers() {
+            var downloadModal = document.getElementById('downloadModal');
+            var locationModal = document.getElementById('locationModal');
+            var certsModal = document.getElementById('certsModal');
+            var agreementsModal = document.getElementById('agreementsModal');
+
+            function openModal(modal) {
+                if (modal) {
+                    modal.classList.add('active');
+                }
+            }
+
+            function closeModal(modal) {
+                if (modal) {
+                    modal.classList.remove('active');
+                }
+            }
+
+            function closeAllModals() {
+                closeModal(downloadModal);
+                closeModal(locationModal);
+                closeModal(certsModal);
+                closeModal(agreementsModal);
+            }
+
+            var navLinks = [
+                { id: 'nav-download', modal: downloadModal },
+                { id: 'nav-location', modal: locationModal },
+                { id: 'nav-certs', modal: certsModal },
+                { id: 'nav-agreements', modal: agreementsModal },
+                { id: 'footer-download', modal: downloadModal },
+                { id: 'footer-location', modal: locationModal },
+                { id: 'footer-certs', modal: certsModal },
+                { id: 'footer-agreements', modal: agreementsModal }
+            ];
+
+            navLinks.forEach(function(link) {
+                var element = document.getElementById(link.id);
+                if (element && link.modal) {
+                    element.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        closeAllModals();
+                        openModal(link.modal);
+                    });
+                }
+            });
+
+            var infoLinks = [
+                { id: 'nav-miui', text: 'MIUI是小米公司开发的深度定制Android操作系统，以易用、美观、流畅著称。' },
+                { id: 'nav-iot', text: '小米IoT平台是全球领先的智能硬件连接平台，连接超过6亿台智能设备。' },
+                { id: 'nav-cloud', text: '小米云服务提供数据备份、同步、查找设备等功能，保护您的数据安全。' },
+                { id: 'nav-finance', text: '小米金融提供支付、贷款、保险、理财等综合金融服务。' },
+                { id: 'nav-youpin', text: '小米有品是小米旗下的精品生活电商，严选优质好物。' },
+                { id: 'nav-xiaoai', text: '小爱开放平台提供智能语音技术解决方案，赋能开发者。' },
+                { id: 'nav-enterprise', text: '小米企业团购为企业客户提供专属优惠和定制服务。' },
+                { id: 'footer-miui', text: 'MIUI是小米公司开发的深度定制Android操作系统，以易用、美观、流畅著称。' },
+                { id: 'footer-iot', text: '小米IoT平台是全球领先的智能硬件连接平台，连接超过6亿台智能设备。' },
+                { id: 'footer-cloud', text: '小米云服务提供数据备份、同步、查找设备等功能，保护您的数据安全。' },
+                { id: 'footer-finance', text: '小米金融提供支付、贷款、保险、理财等综合金融服务。' },
+                { id: 'footer-youpin', text: '小米有品是小米旗下的精品生活电商，严选优质好物。' },
+                { id: 'footer-xiaoai', text: '小爱开放平台提供智能语音技术解决方案，赋能开发者。' },
+                { id: 'footer-enterprise', text: '小米企业团购为企业客户提供专属优惠和定制服务。' }
+            ];
+
+            infoLinks.forEach(function(link) {
+                var element = document.getElementById(link.id);
+                if (element) {
+                    element.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert(link.text);
+                    });
+                }
+            });
+
+            var modalCloseButtons = [
+                { btn: 'downloadModalClose', modal: downloadModal },
+                { btn: 'locationModalClose', modal: locationModal },
+                { btn: 'certsModalClose', modal: certsModal },
+                { btn: 'agreementsModalClose', modal: agreementsModal }
+            ];
+
+            modalCloseButtons.forEach(function(item) {
+                var btn = document.getElementById(item.btn);
+                if (btn && item.modal) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        closeModal(item.modal);
+                    });
+                }
+            });
+
+            var allModals = [downloadModal, locationModal, certsModal, agreementsModal];
+            allModals.forEach(function(modal) {
+                if (modal) {
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === modal) {
+                            closeModal(modal);
+                        }
+                    });
+                }
+            });
+
+            var locationOptions = document.querySelectorAll('.location-modal-option');
+            locationOptions.forEach(function(option) {
+                option.addEventListener('click', function() {
+                    var locale = this.getAttribute('data-locale');
+                    alert('已切换到: ' + this.querySelector('.location-modal-option-title').textContent);
+                    closeModal(locationModal);
+                });
+            });
+        }
+
+        function initLocationSelector() {
+            var currentLocation = document.getElementById('currentLocation');
+            var locationPanel = document.getElementById('locationPanel');
+            var closeBtn = document.getElementById('closeLocationPanel');
+            var locationText = document.querySelector('.location-text');
+            var provinceItems = document.querySelectorAll('.province-item');
+            
+            if (!currentLocation || !locationPanel) return;
+            
+            currentLocation.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var selector = currentLocation.closest('.location-selector');
+                if (selector) {
+                    selector.classList.toggle('active');
+                }
+            });
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                });
+            }
+            
+            document.addEventListener('click', function(e) {
+                var selector = currentLocation.closest('.location-selector');
+                if (selector && !selector.contains(e.target)) {
+                    selector.classList.remove('active');
+                }
+            });
+            
+            provinceItems.forEach(function(item) {
+                item.addEventListener('click', function() {
+                    var province = this.getAttribute('data-province');
+                    if (locationText) {
+                        locationText.textContent = province;
+                    }
+                    
+                    provinceItems.forEach(function(i) {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                    
+                    console.log('已切换到省份: ' + province);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initLocationSelector();
+            initModalHandlers();
+        });
+    </script>
+</body>
+</html>
