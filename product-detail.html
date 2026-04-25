@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .product-detail-section {
+            background-color: #fff;
+            padding: 20px 0 60px;
+        }
+        .product-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .product-gallery {
+            display: flex;
+            margin-bottom: 40px;
+        }
+        .product-image {
+            width: 560px;
+            height: 560px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .product-flag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 4px 12px;
+            font-size: 14px;
+            color: #fff;
+            border-radius: 2px;
+        }
+        .product-flag.new {
+            background-color: #83c44e;
+        }
+        .product-flag.hot {
+            background-color: #e53935;
+        }
+        .product-flag.sale {
+            background-color: #ff6700;
+        }
+        .product-info {
+            width: 606px;
+            padding-left: 60px;
+        }
+        .product-title {
+            font-size: 24px;
+            color: #212121;
+            margin-bottom: 10px;
+        }
+        .product-category {
+            font-size: 14px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        .product-desc {
+            font-size: 14px;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .product-price-box {
+            padding: 20px;
+            background-color: #f9f9f9;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        .product-price {
+            font-size: 28px;
+            color: #ff6700;
+            font-weight: bold;
+        }
+        .product-price del {
+            font-size: 16px;
+            color: #b0b0b0;
+            font-weight: normal;
+            margin-left: 10px;
+        }
+        .product-actions {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        .quantity-selector {
+            display: flex;
+            margin-right: 20px;
+        }
+        .quantity-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #e0e0e0;
+            background-color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+        .quantity-btn:hover {
+            background-color: #f5f5f5;
+        }
+        .quantity-input {
+            width: 58px;
+            height: 44px;
+            border: 1px solid #e0e0e0;
+            border-left: none;
+            border-right: none;
+            text-align: center;
+            font-size: 16px;
+            color: #424242;
+        }
+        .buy-btn {
+            width: 200px;
+            height: 44px;
+            background-color: #ff6700;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-right: 10px;
+        }
+        .buy-btn:hover {
+            background-color: #f25807;
+        }
+        .cart-btn {
+            width: 200px;
+            height: 44px;
+            background-color: #ff6700;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .cart-btn:hover {
+            background-color: #f25807;
+        }
+        .product-features {
+            margin-bottom: 30px;
+        }
+        .feature-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            width: 250px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #616161;
+        }
+        .feature-item::before {
+            content: "✓";
+            color: #83c44e;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .specs-section {
+            background-color: #f5f5f5;
+            padding: 60px 0;
+        }
+        .specs-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 30px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6700;
+        }
+        .specs-table {
+            width: 100%;
+            background-color: #fff;
+            border-collapse: collapse;
+        }
+        .specs-table th,
+        .specs-table td {
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+        }
+        .specs-table th {
+            width: 200px;
+            background-color: #fafafa;
+            font-size: 14px;
+            color: #616161;
+            font-weight: normal;
+        }
+        .specs-table td {
+            font-size: 14px;
+            color: #333;
+        }
+        .specs-table tr:last-child th,
+        .specs-table tr:last-child td {
+            border-bottom: none;
+        }
+        .related-section {
+            background-color: #f5f5f5;
+            padding: 60px 0;
+        }
+        .related-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .related-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .related-card {
+            width: 296px;
+            height: 380px;
+            background-color: #fff;
+            margin-bottom: 14px;
+            padding: 20px 0;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .related-card img {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 18px;
+        }
+        .related-card .product-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .related-card .product-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+        }
+        .related-card .product-price {
+            font-size: 14px;
+            color: #ff6700;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        .not-found {
+            text-align: center;
+            padding: 100px 0;
+        }
+        .not-found h2 {
+            font-size: 48px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        .not-found p {
+            font-size: 18px;
+            color: #616161;
+            margin-bottom: 30px;
+        }
+        .not-found a {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff6700;
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+        .not-found a:hover {
+            background-color: #f25807;
+        }
+        .search-results-section {
+            background-color: #f5f5f5;
+            padding: 20px 0 60px;
+            display: none;
+        }
+        .search-results-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .search-results-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .search-result-card {
+            width: 296px;
+            height: 380px;
+            background-color: #fff;
+            margin-bottom: 14px;
+            padding: 20px 0;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        .search-result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .search-result-card img {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 18px;
+        }
+        .search-result-card .product-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .search-result-card .product-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+        }
+        .search-result-card .product-price {
+            font-size: 14px;
+            color: #ff6700;
+        }
+        .no-results {
+            text-align: center;
+            padding: 60px 0;
+            color: #616161;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span>(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="">登录</a><span class="sep">|</span>
+                <a href="">注册</a><span class="sep">|</span>
+                <a href="">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="product-detail-page">
+        <div class="breadcrumb">
+            <a href="index.html">首页</a>
+            <span class="sep">/</span>
+            <a href="#" id="category-link">商品分类</a>
+            <span class="sep">/</span>
+            <span id="product-breadcrumb">商品详情</span>
+        </div>
+
+        <div class="product-detail-section">
+            <div class="product-container" id="product-detail-content">
+            </div>
+        </div>
+
+        <div class="specs-section">
+            <div class="specs-container" id="specs-container">
+            </div>
+        </div>
+
+        <div class="related-section">
+            <div class="related-container">
+                <h2 class="section-title">猜你喜欢</h2>
+                <div class="related-grid" id="related-products">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="search-results-page" class="search-results-section">
+        <div class="search-results-container">
+            <h2 class="section-title">搜索结果</h2>
+            <div class="search-results-grid" id="search-results-grid">
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - 小米10、小米CC9、Redmi Note 8，小米电视官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        var quantity = 1;
+        
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? null : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        function getCategoryPage(category) {
+            var categoryPages = {
+                '小米手机': 'xiaomi-phone.html',
+                'Redmi 红米': 'redmi-phone.html',
+                '电视': 'tv.html',
+                '笔记本': 'laptop.html',
+                '家电': 'appliance.html',
+                '路由器': 'router.html',
+                '智能硬件': 'smart-hardware.html'
+            };
+            return categoryPages[category] || 'index.html';
+        }
+
+        function renderProductDetail(product) {
+            var container = document.getElementById('product-detail-content');
+            var categoryLink = document.getElementById('category-link');
+            var breadcrumb = document.getElementById('product-breadcrumb');
+            
+            categoryLink.textContent = product.category;
+            categoryLink.href = getCategoryPage(product.category);
+            breadcrumb.textContent = product.name;
+
+            var flagHtml = '';
+            if (product.flag) {
+                var flagText = {
+                    'new': '新品',
+                    'hot': '热门',
+                    'sale': '特惠'
+                };
+                flagHtml = '<div class="product-flag ' + product.flag + '">' + (flagText[product.flag] || '') + '</div>';
+            }
+
+            var priceHtml = '<span class="product-price">' + product.price + '元';
+            if (product.originalPrice > product.price) {
+                priceHtml += '<del>' + product.originalPrice + '元</del>';
+            }
+            priceHtml += '</span>';
+
+            var featuresHtml = '';
+            if (product.features && product.features.length > 0) {
+                featuresHtml = '<div class="product-features"><h3 class="feature-title">产品特点</h3><div class="feature-list">';
+                product.features.forEach(function(feature) {
+                    featuresHtml += '<div class="feature-item">' + feature + '</div>';
+                });
+                featuresHtml += '</div></div>';
+            }
+
+            container.innerHTML = `
+                <div class="product-gallery">
+                    <div class="product-image">
+                        ${flagHtml}
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h1 class="product-title">${product.name}</h1>
+                        <div class="product-category">${product.category}</div>
+                        <p class="product-desc">${product.description}</p>
+                        <div class="product-price-box">
+                            ${priceHtml}
+                        </div>
+                        ${featuresHtml}
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" id="minus-btn">-</button>
+                                <input type="text" class="quantity-input" id="quantity-input" value="1" readonly>
+                                <button class="quantity-btn" id="plus-btn">+</button>
+                            </div>
+                            <button class="cart-btn" id="add-cart-btn">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('minus-btn').addEventListener('click', function() {
+                if (quantity > 1) {
+                    quantity--;
+                    document.getElementById('quantity-input').value = quantity;
+                }
+            });
+
+            document.getElementById('plus-btn').addEventListener('click', function() {
+                if (quantity < 99) {
+                    quantity++;
+                    document.getElementById('quantity-input').value = quantity;
+                }
+            });
+
+            document.getElementById('add-cart-btn').addEventListener('click', function() {
+                var user = getCurrentUser();
+                if (!user) {
+                    alert('请先登录后再添加商品到购物车');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                
+                addToCart(product.id, quantity);
+                alert('已成功添加到购物车！');
+            });
+
+            var specsContainer = document.getElementById('specs-container');
+            if (product.specs) {
+                var specsHtml = '<h2 class="section-title">产品参数</h2><table class="specs-table">';
+                for (var key in product.specs) {
+                    specsHtml += '<tr><th>' + key + '</th><td>' + product.specs[key] + '</td></tr>';
+                }
+                specsHtml += '</table>';
+                specsContainer.innerHTML = specsHtml;
+            }
+
+            renderRelatedProducts(product);
+        }
+
+        function renderRelatedProducts(currentProduct) {
+            var relatedContainer = document.getElementById('related-products');
+            var relatedProducts = products
+                .filter(function(p) { 
+                    return p.category === currentProduct.category && p.id !== currentProduct.id; 
+                })
+                .slice(0, 4);
+
+            var relatedHtml = '';
+            relatedProducts.forEach(function(product) {
+                relatedHtml += `
+                    <div class="related-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-desc">${product.description}</p>
+                        <p class="product-price">${product.price}元</p>
+                    </div>
+                `;
+            });
+            relatedContainer.innerHTML = relatedHtml;
+        }
+
+        function renderNotFound() {
+            var container = document.getElementById('product-detail-content');
+            container.innerHTML = `
+                <div class="not-found">
+                    <h2>404</h2>
+                    <p>抱歉，您访问的商品不存在</p>
+                    <a href="index.html">返回首页</a>
+                </div>
+            `;
+            document.getElementById('specs-container').innerHTML = '';
+            document.getElementById('related-products').innerHTML = '';
+        }
+
+        function renderSearchResults(keyword) {
+            var results = searchProducts(keyword);
+            var resultsGrid = document.getElementById('search-results-grid');
+            var resultsPage = document.getElementById('search-results-page');
+            var detailPage = document.getElementById('product-detail-page');
+            var breadcrumb = document.querySelector('.breadcrumb');
+
+            if (keyword) {
+                resultsPage.style.display = 'block';
+                detailPage.style.display = 'none';
+                breadcrumb.style.display = 'none';
+
+                if (results.length > 0) {
+                    var resultsHtml = '';
+                    results.forEach(function(product) {
+                        resultsHtml += `
+                            <div class="search-result-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                                <img src="${product.image}" alt="${product.name}">
+                                <h3 class="product-name">${product.name}</h3>
+                                <p class="product-desc">${product.description}</p>
+                                <p class="product-price">${product.price}元</p>
+                            </div>
+                        `;
+                    });
+                    resultsGrid.innerHTML = resultsHtml;
+                } else {
+                    resultsGrid.innerHTML = '<div class="no-results">未找到相关商品，请尝试其他关键词</div>';
+                }
+            } else {
+                resultsPage.style.display = 'none';
+                detailPage.style.display = 'block';
+                breadcrumb.style.display = 'block';
+            }
+        }
+
+        function init() {
+            var productId = getUrlParameter('id');
+            var keyword = getUrlParameter('keyword');
+            
+            var searchInput = document.getElementById('search');
+            var searchBtn = document.getElementById('searchbtn');
+            var searchForm = document.querySelector('.search-form');
+
+            if (keyword) {
+                searchInput.value = keyword;
+                renderSearchResults(keyword);
+            } else if (productId) {
+                var product = getProductById(productId);
+                if (product) {
+                    renderProductDetail(product);
+                } else {
+                    renderNotFound();
+                }
+            } else {
+                renderNotFound();
+            }
+
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var searchKeyword = searchInput.value.trim();
+                    if (searchKeyword) {
+                        window.location.href = 'product-detail.html?keyword=' + encodeURIComponent(searchKeyword);
+                    }
+                });
+            }
+
+            var searchPlaceholder = document.getElementById('search-placeholder');
+            var currentIndex = 0;
+            var carouselInterval;
+            var isUserInput = false;
+
+            function updatePlaceholder() {
+                if (products.length > 0 && !isUserInput) {
+                    searchPlaceholder.textContent = products[currentIndex].name;
+                    currentIndex = (currentIndex + 1) % products.length;
+                }
+            }
+
+            function startCarousel() {
+                updatePlaceholder();
+                carouselInterval = setInterval(updatePlaceholder, 2000);
+            }
+
+            function stopCarousel() {
+                if (carouselInterval) {
+                    clearInterval(carouselInterval);
+                    carouselInterval = null;
+                }
+            }
+
+            if (searchPlaceholder) {
+                startCarousel();
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('focus', function() {
+                    stopCarousel();
+                    searchPlaceholder.style.display = 'none';
+                    document.getElementById('searchhot').style.display = 'none';
+                });
+
+                searchInput.addEventListener('input', function() {
+                    isUserInput = this.value.trim() !== '';
+                    if (isUserInput) {
+                        stopCarousel();
+                    }
+                });
+
+                searchInput.addEventListener('blur', function() {
+                    isUserInput = this.value.trim() !== '';
+                    if (!isUserInput) {
+                        searchPlaceholder.style.display = 'inline';
+                        document.getElementById('searchhot').style.display = 'block';
+                        startCarousel();
+                    }
+                });
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
