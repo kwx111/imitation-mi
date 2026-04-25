@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米文化 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="cart.html">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span id="cart-count">(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="login.html" class="login-link">登录</a><span class="sep">|</span>
+                <a href="register.html" class="register-link">注册</a><span class="sep">|</span>
+                <a href="" class="user-info" style="display:none;">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="location-selector">
+                <div class="current-location" id="currentLocation">
+                    <span class="location-icon">📍</span>
+                    <span class="location-text">北京市</span>
+                    <span class="location-arrow">▼</span>
+                </div>
+                <div class="location-panel" id="locationPanel">
+                    <div class="location-panel-header">
+                        <h3>选择省份</h3>
+                        <span class="close-btn" id="closeLocationPanel">×</span>
+                    </div>
+                    <div class="location-panel-content">
+                        <ul class="province-list">
+                            <li class="province-item" data-province="北京市">北京市</li>
+                            <li class="province-item" data-province="天津市">天津市</li>
+                            <li class="province-item" data-province="河北省">河北省</li>
+                            <li class="province-item" data-province="山西省">山西省</li>
+                            <li class="province-item" data-province="内蒙古自治区">内蒙古自治区</li>
+                            <li class="province-item" data-province="辽宁省">辽宁省</li>
+                            <li class="province-item" data-province="吉林省">吉林省</li>
+                            <li class="province-item" data-province="黑龙江省">黑龙江省</li>
+                            <li class="province-item" data-province="上海市">上海市</li>
+                            <li class="province-item" data-province="江苏省">江苏省</li>
+                            <li class="province-item" data-province="浙江省">浙江省</li>
+                            <li class="province-item" data-province="安徽省">安徽省</li>
+                            <li class="province-item" data-province="福建省">福建省</li>
+                            <li class="province-item" data-province="江西省">江西省</li>
+                            <li class="province-item" data-province="山东省">山东省</li>
+                            <li class="province-item" data-province="河南省">河南省</li>
+                            <li class="province-item" data-province="湖北省">湖北省</li>
+                            <li class="province-item" data-province="湖南省">湖南省</li>
+                            <li class="province-item" data-province="广东省">广东省</li>
+                            <li class="province-item" data-province="广西壮族自治区">广西壮族自治区</li>
+                            <li class="province-item" data-province="海南省">海南省</li>
+                            <li class="province-item" data-province="重庆市">重庆市</li>
+                            <li class="province-item" data-province="四川省">四川省</li>
+                            <li class="province-item" data-province="贵州省">贵州省</li>
+                            <li class="province-item" data-province="云南省">云南省</li>
+                            <li class="province-item" data-province="西藏自治区">西藏自治区</li>
+                            <li class="province-item" data-province="陕西省">陕西省</li>
+                            <li class="province-item" data-province="甘肃省">甘肃省</li>
+                            <li class="province-item" data-province="青海省">青海省</li>
+                            <li class="province-item" data-province="宁夏回族自治区">宁夏回族自治区</li>
+                            <li class="province-item" data-province="新疆维吾尔自治区">新疆维吾尔自治区</li>
+                            <li class="province-item" data-province="台湾省">台湾省</li>
+                            <li class="province-item" data-province="香港特别行政区">香港特别行政区</li>
+                            <li class="province-item" data-province="澳门特别行政区">澳门特别行政区</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li class="nav-item">
+                        <a class="link" href="index.html"><span>首页</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item current">
+                        <a class="link" href="about-xiaomi.html"><span>关于小米</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="about-xiaomi.html" class="breadcrumb-item">关于小米</a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item active" id="aboutBreadcrumb">小米文化</span>
+        </div>
+    </div>
+    
+    <div class="about-section">
+        <div class="about-container">
+            <div class="about-nav">
+                <ul class="about-nav-list">
+                    <li class="about-nav-item" data-page="about-xiaomi">
+                        <a href="about-xiaomi.html" class="about-nav-link">关于小米</a>
+                    </li>
+                    <li class="about-nav-item" data-page="company-profile">
+                        <a href="company-profile.html" class="about-nav-link">公司简介</a>
+                    </li>
+                    <li class="about-nav-item" data-page="team-management">
+                        <a href="team-management.html" class="about-nav-link">团队管理</a>
+                    </li>
+                    <li class="about-nav-item active" data-page="xiaomi-culture">
+                        <a href="xiaomi-culture.html" class="about-nav-link">小米文化</a>
+                    </li>
+                    <li class="about-nav-item" data-page="about-us">
+                        <a href="about-us.html" class="about-nav-link">关于我们</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="about-content page-detail-content">
+                <div class="about-hero">
+                    <h1>小米文化</h1>
+                    <p>文化是企业的灵魂，是发展的不竭动力</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>愿景与使命</h2>
+                    <div class="culture-section">
+                        <div class="culture-text">
+                            <h3>企业愿景</h3>
+                            <p>小米的愿景是"让每个人都能享受科技的乐趣"。这不仅仅是一句口号，更是小米始终践行的承诺。</p>
+                            <p>小米相信，好的科技不应该是昂贵的奢侈品，而应该是普通人都能负担得起的生活方式。通过极致的性价比，小米让更多人享受到了科技创新带来的便利。</p>
+                        </div>
+                        <div class="culture-image">🎯</div>
+                    </div>
+                    <div class="culture-section reverse">
+                        <div class="culture-text">
+                            <h3>企业使命</h3>
+                            <p>小米的使命是"坚持做感动人心、价格厚道的好产品，和用户做朋友"。</p>
+                            <p>这一使命体现在小米的每一款产品中。从手机到电视，从笔记本到智能家居，小米始终以用户需求为中心，以极致性价比为目标。</p>
+                        </div>
+                        <div class="culture-image">💝</div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>核心价值观</h2>
+                    <p>小米的核心价值观深深植根于企业文化之中，指导着每一位小米人的行为。</p>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">❤️</div>
+                            <h3>真诚</h3>
+                            <p>对用户真诚，对合作伙伴真诚，对同事真诚。真诚是小米最宝贵的品质。</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🎯</div>
+                            <h3>热爱</h3>
+                            <p>热爱科技，热爱产品，热爱用户。热爱是创新的源泉，是坚持的动力。</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🚀</div>
+                            <h3>极致</h3>
+                            <p>追求极致的产品体验，极致的性价比，极致的用户服务。不做到极致不罢休。</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🤝</div>
+                            <h3>用户思维</h3>
+                            <p>始终站在用户角度思考问题，把用户的痛点当成自己的痛点去解决。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>"三不"文化</h2>
+                    <p>小米在发展过程中形成了独特的"三不"文化，成为小米人共同遵循的行为准则。</p>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-avatar">👎</div>
+                            <h3 class="member-name">不迷信</h3>
+                            <p class="member-title">不迷信权威</p>
+                            <p class="member-desc">小米鼓励质疑精神，不唯上、不唯书、只唯实。每个人都可以提出不同意见，真理越辩越明。</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">🚫</div>
+                            <h3 class="member-name">不妥协</h3>
+                            <p class="member-title">不妥协品质</p>
+                            <p class="member-desc">在产品品质上，小米从不妥协。即使成本压力再大，也要保证用户体验，绝不以次充好。</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">💪</div>
+                            <h3 class="member-name">不懈怠</h3>
+                            <p class="member-title">不懈怠创新</p>
+                            <p class="member-desc">小米始终保持创业精神，永不满足现状，持续创新突破，为用户带来更好的产品体验。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>米粉文化</h2>
+                    <p>小米最独特的文化莫过于"米粉文化"。小米不仅仅是在卖产品，更是在经营一个庞大的用户社区，和用户做朋友。</p>
+                    <div class="culture-section">
+                        <div class="culture-text">
+                            <h3>和用户做朋友</h3>
+                            <p>这是小米最重要的理念之一。小米相信，最好的产品经理是用户，最好的测试员也是用户。</p>
+                            <p>从MIUI论坛开始，小米就建立了与用户直接沟通的渠道。用户的建议被认真听取，好的想法被快速采纳，甚至直接参与产品开发。</p>
+                            <p>这种"参与感"让用户从消费者变成了"米粉"——小米产品的忠实粉丝和传播者。</p>
+                        </div>
+                        <div class="culture-image">👥</div>
+                    </div>
+                    <div class="culture-section reverse">
+                        <div class="culture-text">
+                            <h3>米粉节</h3>
+                            <p>每年4月6日是小米的"米粉节"，这是属于所有米粉的狂欢日。这一天，小米会推出重磅优惠，发布新品，举办各种线上线下活动。</p>
+                            <p>米粉节不仅仅是促销活动，更是小米对用户的感恩回馈。在这里，米粉可以看到自己参与改进的产品，可以和志同道合的朋友交流，可以感受到"和用户做朋友"不是一句空话。</p>
+                        </div>
+                        <div class="culture-image">🎉</div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>工程师文化</h2>
+                    <p>小米拥有浓厚的工程师文化。在小米，技术人员备受尊重，技术创新被视为企业发展的核心驱动力。</p>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">🔧</div>
+                            <h3>技术导向</h3>
+                            <p>小米相信技术改变世界，持续投入研发，鼓励技术创新，让工程师能够专注于创造。</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">💡</div>
+                            <h3>鼓励试错</h3>
+                            <p>创新就意味着风险，小米鼓励大胆尝试，容忍失败，在试错中快速迭代进步。</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🤝</div>
+                            <h3>扁平沟通</h3>
+                            <p>管理层级少，沟通效率高，工程师可以直接向最高层汇报想法，好想法不会被埋没。</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🎁</div>
+                            <h3>价值认可</h3>
+                            <p>优秀的工程师获得丰厚回报，技术贡献得到充分认可，让人才能够安心创造。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>社会责任</h2>
+                    <p>小米深知，企业越大，责任越大。在追求商业成功的同时，小米也在积极履行社会责任。</p>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-avatar">🌱</div>
+                            <h3 class="member-name">绿色环保</h3>
+                            <p class="member-title">可持续发展</p>
+                            <p class="member-desc">小米致力于推动绿色环保，在产品设计、包装材料、回收利用等方面持续努力，减少环境影响。</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">📚</div>
+                            <h3 class="member-name">教育公益</h3>
+                            <p class="member-title">助力教育</p>
+                            <p class="member-desc">通过小米公益基金会，小米持续投入教育领域，为偏远地区学校捐赠设备，支持教育公平。</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">🤲</div>
+                            <h3 class="member-name">赈灾救援</h3>
+                            <p class="member-title">紧急援助</p>
+                            <p class="member-desc">在自然灾害发生时，小米第一时间响应，捐款捐物，发挥科技企业优势助力救援。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        function initLocationSelector() {
+            var currentLocation = document.getElementById('currentLocation');
+            var locationPanel = document.getElementById('locationPanel');
+            var closeBtn = document.getElementById('closeLocationPanel');
+            var locationText = document.querySelector('.location-text');
+            var provinceItems = document.querySelectorAll('.province-item');
+            
+            if (!currentLocation || !locationPanel) return;
+            
+            currentLocation.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var selector = currentLocation.closest('.location-selector');
+                if (selector) {
+                    selector.classList.toggle('active');
+                }
+            });
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                });
+            }
+            
+            document.addEventListener('click', function(e) {
+                var selector = currentLocation.closest('.location-selector');
+                if (selector && !selector.contains(e.target)) {
+                    selector.classList.remove('active');
+                }
+            });
+            
+            provinceItems.forEach(function(item) {
+                item.addEventListener('click', function() {
+                    var province = this.getAttribute('data-province');
+                    if (locationText) {
+                        locationText.textContent = province;
+                    }
+                    
+                    provinceItems.forEach(function(i) {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                    
+                    console.log('已切换到省份: ' + province);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initLocationSelector();
+        });
+    </script>
+</body>
+</html>

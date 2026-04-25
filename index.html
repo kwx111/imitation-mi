@@ -12,7 +12,7 @@
         <div  class="container">
             <div class="top-nav">
                 <!-- left-nav -->
-                <a href="">小米商城</a><span class="sep">|</span>
+                <a href="index.html">小米商城</a><span class="sep">|</span>
                 <a href="">MIUI</a><span class="sep">|</span>
                 <a href="">IoT</a><span class="sep">|</span>
                 <a href="">云服务</a><span class="sep">|</span>
@@ -26,20 +26,18 @@
                 <a href="">Select location</a>
             </div>
             <div class="topbar-cart">
-                <!-- shopping-trolley -->
-                <a class="a-menu" href="">
+                <a class="a-menu" href="cart.html">
                     <i class="iconfont icon-gouwuche"></i>购物车
-                    <span>(0)</span>
+                    <span id="cart-count">(0)</span>
                 </a>
                 <div class="cart-menu">
                     <span></span>
                 </div>
             </div>
             <div class="topbar-info">
-                <!-- right-nav -->
-                <a href="">登录</a><span class="sep">|</span>
-                <a href="">注册</a><span class="sep">|</span>
-                <a href="">消息通知</a>
+                <a href="login.html" class="login-link">登录</a><span class="sep">|</span>
+                <a href="register.html" class="register-link">注册</a><span class="sep">|</span>
+                <a href="" class="user-info" style="display:none;">消息通知</a>
             </div>
         </div>
     </div>
@@ -47,6 +45,57 @@
         <div class="container">
             <div class="header-logo">
                 <a class="logo"></a>
+            </div>
+            <div class="location-selector">
+                <div class="current-location" id="currentLocation">
+                    <span class="location-icon">📍</span>
+                    <span class="location-text">北京市</span>
+                    <span class="location-arrow">▼</span>
+                </div>
+                <div class="location-panel" id="locationPanel">
+                    <div class="location-panel-header">
+                        <h3>选择省份</h3>
+                        <span class="close-btn" id="closeLocationPanel">×</span>
+                    </div>
+                    <div class="location-panel-content">
+                        <ul class="province-list">
+                            <li class="province-item" data-province="北京市">北京市</li>
+                            <li class="province-item" data-province="天津市">天津市</li>
+                            <li class="province-item" data-province="河北省">河北省</li>
+                            <li class="province-item" data-province="山西省">山西省</li>
+                            <li class="province-item" data-province="内蒙古自治区">内蒙古自治区</li>
+                            <li class="province-item" data-province="辽宁省">辽宁省</li>
+                            <li class="province-item" data-province="吉林省">吉林省</li>
+                            <li class="province-item" data-province="黑龙江省">黑龙江省</li>
+                            <li class="province-item" data-province="上海市">上海市</li>
+                            <li class="province-item" data-province="江苏省">江苏省</li>
+                            <li class="province-item" data-province="浙江省">浙江省</li>
+                            <li class="province-item" data-province="安徽省">安徽省</li>
+                            <li class="province-item" data-province="福建省">福建省</li>
+                            <li class="province-item" data-province="江西省">江西省</li>
+                            <li class="province-item" data-province="山东省">山东省</li>
+                            <li class="province-item" data-province="河南省">河南省</li>
+                            <li class="province-item" data-province="湖北省">湖北省</li>
+                            <li class="province-item" data-province="湖南省">湖南省</li>
+                            <li class="province-item" data-province="广东省">广东省</li>
+                            <li class="province-item" data-province="广西壮族自治区">广西壮族自治区</li>
+                            <li class="province-item" data-province="海南省">海南省</li>
+                            <li class="province-item" data-province="重庆市">重庆市</li>
+                            <li class="province-item" data-province="四川省">四川省</li>
+                            <li class="province-item" data-province="贵州省">贵州省</li>
+                            <li class="province-item" data-province="云南省">云南省</li>
+                            <li class="province-item" data-province="西藏自治区">西藏自治区</li>
+                            <li class="province-item" data-province="陕西省">陕西省</li>
+                            <li class="province-item" data-province="甘肃省">甘肃省</li>
+                            <li class="province-item" data-province="青海省">青海省</li>
+                            <li class="province-item" data-province="宁夏回族自治区">宁夏回族自治区</li>
+                            <li class="province-item" data-province="新疆维吾尔自治区">新疆维吾尔自治区</li>
+                            <li class="province-item" data-province="台湾省">台湾省</li>
+                            <li class="province-item" data-province="香港特别行政区">香港特别行政区</li>
+                            <li class="province-item" data-province="澳门特别行政区">澳门特别行政区</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
             <div class="header-nav">
                 <ul class="nav-list" id="nav-list">
@@ -108,36 +157,36 @@
                         </div>
                     </li>
                     <li id="nav-item" class="nav-item nav-z">
-                        <a class="link" href=""><span>小米手机</span></a>
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
                     </li>
                     <li class="nav-item nav-z ">
-                        <a class="link" href=""><span>Redmi 红米</span></a>
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
                         
                     </li>
                     <li id="nav-item" class="nav-item nav-z">
-                        <a class="link" href=""><span>电视</span></a>
+                        <a class="link" href="tv.html"><span>电视</span></a>
                     
                     </li>
                     <li id="nav-item" class="nav-item nav-z">
-                        <a class="link" href=""><span>笔记本</span></a>
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
                     </li>
                     <li id="nav-item" class="nav-item nav-z">
-                        <a class="link" href=""><span>家电</span></a>
+                        <a class="link" href="appliance.html"><span>家电</span></a>
                         
                     </li>
                     <li id="nav-item" class="nav-item nav-z">
-                        <a class="link" href=""><span>路由器</span></a>
+                        <a class="link" href="router.html"><span>路由器</span></a>
                         
                     </li>
                     <li id="nav-item" class="nav-item nav-z">
-                        <a class="link" href=""><span>智能硬件</span></a>
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
                         
                     </li>
                     <li class="nav-item">
-                        <a class="link" href=""><span>服务</span></a>
+                        <a class="link" href="service.html"><span>服务</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="link" href=""><span>社区</span></a>
+                        <a class="link" href="community.html"><span>社区</span></a>
                     </li>
                 </ul>
             </div>
@@ -149,8 +198,7 @@
                     <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
                 </form>
                 <div id="searchhot" class="search-hot-word" style="display:block" >
-                    <a href="" class="hot-left">小米9 Pro 5G</a>
-                    <a href="" class="hot-right">Redmi Note 8</a>
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
                 </div>
             </div>
         </div>
@@ -518,7 +566,188 @@
         </div>
     </div>
     
+    <div class="section-divider">
+        <div class="divider-line"></div>
+    </div>
+    
+    <div class="about-breadcrumb">
+        <div class="breadcrumb-container">
+            <span class="breadcrumb-item active" id="aboutBreadcrumb">关于小米</span>
+        </div>
+    </div>
+    
+    <div class="about-section">
+        <div class="about-container">
+            <div class="about-nav">
+                <ul class="about-nav-list">
+                    <li class="about-nav-item active" data-page="about-xiaomi">
+                        <a href="about-xiaomi.html" class="about-nav-link">关于小米</a>
+                    </li>
+                    <li class="about-nav-item" data-page="company-profile">
+                        <a href="company-profile.html" class="about-nav-link">公司简介</a>
+                    </li>
+                    <li class="about-nav-item" data-page="team-management">
+                        <a href="team-management.html" class="about-nav-link">团队管理</a>
+                    </li>
+                    <li class="about-nav-item" data-page="xiaomi-culture">
+                        <a href="xiaomi-culture.html" class="about-nav-link">小米文化</a>
+                    </li>
+                    <li class="about-nav-item" data-page="about-us">
+                        <a href="about-us.html" class="about-nav-link">关于我们</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-hero">
+                    <h1>关于小米</h1>
+                    <p>让每个人都能享受科技的乐趣</p>
+                </div>
+                
+                <div class="about-intro">
+                    <div class="intro-text">
+                        <h2>小米公司简介</h2>
+                        <p>小米是一家以手机、智能硬件和IoT平台为核心的消费电子及智能制造公司。</p>
+                        <p>自2010年成立以来，小米始终坚持和用户做朋友，做感动人心、价格厚道的好产品，让全球每个人都能享受科技带来的美好生活。</p>
+                    </div>
+                    <div class="intro-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">2010</div>
+                            <div class="stat-label">成立年份</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">全球市场</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5亿+</div>
+                            <div class="stat-label">MIUI月活用户</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">6亿+</div>
+                            <div class="stat-label">连接IoT设备</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-values">
+                    <h2>核心价值观</h2>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">🎯</div>
+                            <h3>感动人心</h3>
+                            <p>坚持做感动人心、价格厚道的好产品</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🤝</div>
+                            <h3>和用户做朋友</h3>
+                            <p>始终倾听用户声音，与用户共同成长</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🚀</div>
+                            <h3>创新驱动</h3>
+                            <p>持续技术创新，引领行业发展</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🌍</div>
+                            <h3>全球化布局</h3>
+                            <p>让全球每个人都能享受科技的乐趣</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <script src="js/products.js"></script>
     <script src="js/index.js"></script>
+    <script>
+        function getProductIdByName(name) {
+            if (typeof products !== 'undefined') {
+                var product = products.find(function(p) { return p.name === name; });
+                return product ? product.id : null;
+            }
+            return null;
+        }
+
+        function initProductLinks() {
+            var figures = document.querySelectorAll('.figure');
+            figures.forEach(function(figure) {
+                var figTitle = figure.querySelector('.figTitle');
+                if (figTitle) {
+                    var productName = figTitle.textContent.trim();
+                    var productId = getProductIdByName(productName);
+                    
+                    if (productId) {
+                        figure.style.cursor = 'pointer';
+                        figure.addEventListener('click', function() {
+                            window.location.href = 'product-detail.html?id=' + productId;
+                        });
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initProductLinks();
+            initLocationSelector();
+        });
+
+        function initLocationSelector() {
+            var currentLocation = document.getElementById('currentLocation');
+            var locationPanel = document.getElementById('locationPanel');
+            var closeBtn = document.getElementById('closeLocationPanel');
+            var locationText = document.querySelector('.location-text');
+            var provinceItems = document.querySelectorAll('.province-item');
+            
+            if (!currentLocation || !locationPanel) return;
+            
+            currentLocation.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var selector = currentLocation.closest('.location-selector');
+                if (selector) {
+                    selector.classList.toggle('active');
+                }
+            });
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                });
+            }
+            
+            document.addEventListener('click', function(e) {
+                var selector = currentLocation.closest('.location-selector');
+                if (selector && !selector.contains(e.target)) {
+                    selector.classList.remove('active');
+                }
+            });
+            
+            provinceItems.forEach(function(item) {
+                item.addEventListener('click', function() {
+                    var province = this.getAttribute('data-province');
+                    if (locationText) {
+                        locationText.textContent = province;
+                    }
+                    
+                    provinceItems.forEach(function(i) {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    var selector = currentLocation.closest('.location-selector');
+                    if (selector) {
+                        selector.classList.remove('active');
+                    }
+                    
+                    console.log('已切换到省份: ' + province);
+                });
+            });
+        }
+    </script>
 </body>
 </html>
