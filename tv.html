@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米电视 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, #2196f3 0%, #03a9f4 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .page-banner p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+        }
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .product-section {
+            background-color: #f5f5f5;
+            padding: 20px 0 60px;
+        }
+        .product-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6700;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .product-card {
+            width: 296px;
+            height: 380px;
+            background-color: #fff;
+            margin-bottom: 14px;
+            padding: 20px 0;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .product-card .flag {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 20px;
+            font-size: 12px;
+            line-height: 20px;
+            color: #fff;
+        }
+        .product-card .flag.new {
+            background-color: #83c44e;
+        }
+        .product-card .flag.hot {
+            background-color: #e53935;
+        }
+        .product-card .flag.sale {
+            background-color: #ff6700;
+        }
+        .product-card img {
+            width: 200px;
+            height: 140px;
+            margin-bottom: 18px;
+            object-fit: contain;
+        }
+        .product-card .product-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .product-card .product-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+        }
+        .product-card .product-price {
+            font-size: 14px;
+            color: #ff6700;
+        }
+        .product-card .product-price del {
+            color: #b0b0b0;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .product-card .review-count {
+            font-size: 12px;
+            color: #757575;
+            margin-top: 5px;
+        }
+        .feature-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .feature-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .feature-item {
+            width: 296px;
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item i {
+            font-size: 48px;
+            color: #2196f3;
+            margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            font-size: 12px;
+            color: #616161;
+            line-height: 1.8;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        .nav-item.current .link {
+            color: #ff6700 !important;
+        }
+        .size-section {
+            background-color: #fff;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+        .size-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .size-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .size-card {
+            width: 296px;
+            height: 100px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .size-card:hover {
+            border-color: #2196f3;
+        }
+        .size-card .size-number {
+            font-size: 28px;
+            color: #2196f3;
+            font-weight: bold;
+        }
+        .size-card .size-unit {
+            font-size: 14px;
+            color: #616161;
+            margin-left: 5px;
+        }
+        .size-card .size-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-top: 5px;
+        }
+        .big-banner {
+            width: 1226px;
+            margin: 0 auto 20px;
+            height: 120px;
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            color: #fff;
+        }
+        .big-banner .banner-text h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .big-banner .banner-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .big-banner .banner-price {
+            font-size: 28px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span>(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="">登录</a><span class="sep">|</span>
+                <a href="">注册</a><span class="sep">|</span>
+                <a href="">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z current">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">/</span>
+        <span>电视</span>
+    </div>
+
+    <div class="page-banner">
+        <h1>小米电视</h1>
+        <p>大屏体验，沉浸享受，重新定义客厅娱乐中心</p>
+    </div>
+
+    <div class="size-section">
+        <div class="size-container">
+            <h2 class="section-title">尺寸选择</h2>
+            <div class="size-grid">
+                <div class="size-card">
+                    <div>
+                        <span class="size-number">32</span>
+                        <span class="size-unit">英寸</span>
+                    </div>
+                    <span class="size-desc">卧室首选</span>
+                </div>
+                <div class="size-card">
+                    <div>
+                        <span class="size-number">55</span>
+                        <span class="size-unit">英寸</span>
+                    </div>
+                    <span class="size-desc">主流之选</span>
+                </div>
+                <div class="size-card">
+                    <div>
+                        <span class="size-number">65</span>
+                        <span class="size-unit">英寸</span>
+                    </div>
+                    <span class="size-desc">客厅优选</span>
+                </div>
+                <div class="size-card">
+                    <div>
+                        <span class="size-number">98</span>
+                        <span class="size-unit">英寸</span>
+                    </div>
+                    <span class="size-desc">巨幕影院</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="big-banner">
+        <div class="banner-text">
+            <h2>Redmi 智能电视 MAX 98</h2>
+            <p>98英寸4K超高清大屏 | MEMC运动补偿 | 小爱同学</p>
+        </div>
+        <div class="banner-price">19999元</div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">热门推荐</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="flag hot">热门</div>
+                    <img src="images/小米全面屏电视E55A.jpg" alt="小米全面屏电视E55A">
+                    <h3 class="product-name">小米全面屏电视E55A</h3>
+                    <p class="product-desc">55英寸 4K超高清 | 全面屏设计</p>
+                    <p class="product-price">1799元</p>
+                    <p class="review-count">已有 35680 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/小米壁画电视65.jpg" alt="小米壁画电视65英寸">
+                    <h3 class="product-name">小米壁画电视65英寸</h3>
+                    <p class="product-desc">65英寸 4K | 壁画式设计 | 远场语音</p>
+                    <p class="product-price">6999元</p>
+                    <p class="review-count">已有 8560 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag sale">特惠</div>
+                    <img src="images/小米电视4A.png" alt="小米电视4A 32英寸">
+                    <h3 class="product-name">小米电视4A 32英寸</h3>
+                    <p class="product-desc">32英寸 高清 | 人工智能系统</p>
+                    <p class="product-price">699元 <del>799元</del></p>
+                    <p class="review-count">已有 58920 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/小米电视4A 55英寸.jpg" alt="小米电视4A 55英寸">
+                    <h3 class="product-name">小米电视4A 55英寸</h3>
+                    <p class="product-desc">55英寸 4K超高清 | HDR | 蓝牙语音</p>
+                    <p class="product-price">1699元</p>
+                    <p class="review-count">已有 42560 人评价</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">Redmi 智能电视</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/Redmi 智能电视 MAX 98.webp" alt="Redmi 智能电视 MAX 98">
+                    <h3 class="product-name">Redmi 智能电视 MAX 98</h3>
+                    <p class="product-desc">98英寸 4K | MEMC运动补偿</p>
+                    <p class="product-price">19999元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redmi 红米电视 70英寸.webp" alt="Redmi 红米电视 70英寸">
+                    <h3 class="product-name">Redmi 红米电视 70英寸</h3>
+                    <p class="product-desc">70英寸 4K | 杜比+DTS双解码</p>
+                    <p class="product-price">3199元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米全面屏电视E55A.jpg" alt="Redmi 智能电视 X55">
+                    <h3 class="product-name">Redmi 智能电视 X55</h3>
+                    <p class="product-desc">55英寸 4K | 120Hz | MEMC</p>
+                    <p class="product-price">2999元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米壁画电视65.jpg" alt="Redmi 智能电视 X65">
+                    <h3 class="product-name">Redmi 智能电视 X65</h3>
+                    <p class="product-desc">65英寸 4K | 120Hz | MEMC</p>
+                    <p class="product-price">3999元</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">全部小米电视</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/小米电视4A.png" alt="小米电视4C 32英寸">
+                    <h3 class="product-name">小米电视4C 32英寸</h3>
+                    <p class="product-desc">32英寸 高清 | 人工智能</p>
+                    <p class="product-price">599元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米电视4A 55英寸.jpg" alt="小米电视4C 43英寸">
+                    <h3 class="product-name">小米电视4C 43英寸</h3>
+                    <p class="product-desc">43英寸 全高清 | 人工智能</p>
+                    <p class="product-price">1099元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米全面屏电视E55A.jpg" alt="小米全面屏电视E43K">
+                    <h3 class="product-name">小米全面屏电视E43K</h3>
+                    <p class="product-desc">43英寸 全高清 | 全面屏</p>
+                    <p class="product-price">1399元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米壁画电视65.jpg" alt="小米电视5 55英寸">
+                    <h3 class="product-name">小米电视5 55英寸</h3>
+                    <p class="product-desc">55英寸 4K | 量子点 | 超薄</p>
+                    <p class="product-price">2999元起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feature-section">
+        <div class="feature-container">
+            <h2 class="section-title">小米电视特色</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="iconfont">🎬</i>
+                    <h3>超高清画质</h3>
+                    <p>4K超高清分辨率，HDR10+技术加持，每一个细节都清晰可见，带来沉浸式观影体验。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🎵</i>
+                    <h3>震撼音效</h3>
+                    <p>Dolby Audio + DTS-HD双解码，立体声扬声器，在家也能享受影院级音效体验。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🤖</i>
+                    <h3>人工智能</h3>
+                    <p>内置小爱同学，支持远场语音控制，一句话即可操控电视，智能生活从此开始。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">📺</i>
+                    <h3>海量内容</h3>
+                    <p>聚合爱奇艺、腾讯视频、优酷等多家平台内容，影视、综艺、体育想看就看。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - 小米电视、Redmi电视、小米壁画电视，小米官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
