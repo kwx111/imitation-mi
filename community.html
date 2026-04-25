@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米社区 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .page-banner p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+        }
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .community-section {
+            background-color: #f5f5f5;
+            padding: 40px 0 60px;
+        }
+        .community-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6700;
+        }
+        .feature-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .feature-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .feature-item {
+            width: 296px;
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            font-size: 12px;
+            color: #616161;
+            line-height: 1.8;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        .nav-item.current .link {
+            color: #ff6700 !important;
+        }
+        .board-section {
+            background-color: #fff;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+        .board-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .board-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .board-card {
+            width: 390px;
+            height: 160px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
+        .board-card:hover {
+            border-color: #ff6700;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .board-card .board-icon {
+            font-size: 48px;
+            margin-right: 20px;
+        }
+        .board-card .board-info h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .board-card .board-info p {
+            font-size: 12px;
+            color: #616161;
+            margin-bottom: 5px;
+        }
+        .board-card .board-info .board-stats {
+            font-size: 12px;
+            color: #ff6700;
+        }
+        .hot-section {
+            background-color: #fff;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+        .hot-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .hot-list {
+            list-style: none;
+        }
+        .hot-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .hot-item:last-child {
+            border-bottom: none;
+        }
+        .hot-item .hot-rank {
+            width: 30px;
+            height: 30px;
+            background-color: #ff6700;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        .hot-item .hot-rank.other {
+            background-color: #b0b0b0;
+        }
+        .hot-item .hot-content {
+            flex: 1;
+        }
+        .hot-item .hot-title {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .hot-item .hot-title:hover {
+            color: #ff6700;
+        }
+        .hot-item .hot-meta {
+            font-size: 12px;
+            color: #b0b0b0;
+        }
+        .hot-item .hot-views {
+            font-size: 12px;
+            color: #999;
+        }
+        .activity-section {
+            background-color: #fff;
+            padding: 40px 0;
+        }
+        .activity-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .activity-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .activity-card {
+            width: 590px;
+            height: 220px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+            border: 1px solid #e0e0e0;
+            padding: 30px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .activity-card:hover {
+            border-color: #ff6700;
+            transform: translateY(-3px);
+        }
+        .activity-card .activity-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #ff6700;
+            color: #fff;
+            font-size: 12px;
+            border-radius: 2px;
+            margin-bottom: 15px;
+        }
+        .activity-card .activity-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .activity-card .activity-desc {
+            font-size: 14px;
+            color: #616161;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .activity-card .activity-time {
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="cart.html">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span id="cart-count">(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="login.html" class="login-link">登录</a><span class="sep">|</span>
+                <a href="register.html" class="register-link">注册</a><span class="sep">|</span>
+                <a href="" class="user-info" style="display:none;">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item current">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">/</span>
+        <span>小米社区</span>
+    </div>
+
+    <div class="page-banner">
+        <h1>小米社区</h1>
+        <p>与百万米粉的聚集地，分享、交流，一起探索科技乐趣
+    </div>
+
+    <div class="feature-section">
+        <div class="feature-container">
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <h3>米粉交流讨论</h3>
+                    <p>与百万米粉一起交流产品使用心得，分享精彩瞬间，认识志同道合的朋友</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💡</div>
+                    <h3>产品建议反馈</h3>
+                    <p>提出您的宝贵建议，参与产品讨论，让小米产品更好用，更懂你</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎁</div>
+                    <h3>活动福利</h3>
+                    <p>参与社区活动，获取独家福利抢先体验，新品测试资格，积分兑换好礼不停</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📚</div>
+                    <h3>资源分享</h3>
+                    <p>海量资源免费下载，教程、壁纸、主题、ROM，应有尽有</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="board-section">
+        <div class="board-container">
+            <h2 class="section-title">热门版块</h2>
+            <div class="board-grid">
+                <div class="board-card">
+                    <div class="board-icon">📱</div>
+                    <div class="board-info">
+                        <h3>小米手机</h3>
+                        <p>小米手机讨论交流区</p>
+                        <p class="board-stats">今日: 1,256 | 帖子: 589,234</p>
+                    </div>
+                </div>
+                <div class="board-card">
+                    <div class="board-icon">📺</div>
+                    <div class="board-info">
+                        <h3>MIUI专区</h3>
+                        <p>MIUI系统讨论交流</p>
+                        <p class="board-stats">今日: 2,890 | 帖子: 1,256,789</p>
+                    </div>
+                </div>
+                <div class="board-card">
+                    <div class="board-icon">💻</div>
+                    <div class="board-info">
+                        <h3>笔记本/平板</h3>
+                        <p>小米笔记本和平板讨论</p>
+                        <p class="board-stats">今日: 456 | 帖子: 125,678</p>
+                    </div>
+                </div>
+                <div class="board-card">
+                    <div class="board-icon">🏠</div>
+                    <div class="board-info">
+                        <h3>智能家居</h3>
+                        <p>小米智能家居产品讨论</p>
+                        <p class="board-stats">今日: 890 | 帖子: 234,567</p>
+                    </div>
+                </div>
+                <div class="board-card">
+                    <div class="board-icon">🎮</div>
+                    <div class="board-info">
+                        <h3>游戏专区</h3>
+                        <p>手游讨论与攻略分享</p>
+                        <p class="board-stats">今日: 3,456 | 帖子: 890,123</p>
+                    </div>
+                </div>
+                <div class="board-card">
+                    <div class="board-icon">🎨</div>
+                    <div class="board-info">
+                        <h3>资源分享</h3>
+                        <p>主题、壁纸、教程分享区</p>
+                        <p class="board-stats">今日: 678 | 帖子: 456,789</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hot-section">
+        <div class="hot-container">
+            <h2 class="section-title">热门话题</h2>
+            <ul class="hot-list">
+                <li class="hot-item">
+                    <span class="hot-rank">1</span>
+                    <div class="hot-content">
+                        <h4 class="hot-title">【讨论】小米11系列发布在即，你最期待什么功能？</h4>
+                        <p class="hot-meta">来自: 小米手机版块 | 作者: 米粉小王 | 发布于: 2020-12-15</p>
+                    </div>
+                    <span class="hot-views">12.5万浏览</span>
+                </li>
+                <li class="hot-item">
+                    <span class="hot-rank">2</span>
+                    <div class="hot-content">
+                        <h4 class="hot-title">【教程】MIUI 12隐藏功能大揭秘，你知道几个？</h4>
+                        <p class="hot-meta">来自: MIUI专区 | 作者: 技术达人 | 发布于: 2020-12-14</p>
+                    </div>
+                    <span class="hot-views">8.9万浏览</span>
+                </li>
+                <li class="hot-item">
+                    <span class="hot-rank">3</span>
+                    <div class="hot-content">
+                        <h4 class="hot-title">【分享】我的智能家居布置，打造完美智能家居系统搭建指南</h4>
+                        <p class="hot-meta">来自: 智能家居版块 | 作者: 科技宅 | 发布于: 2020-12-13</p>
+                    </div>
+                    <span class="hot-views">6.7万浏览</span>
+                </li>
+                <li class="hot-item">
+                    <span class="hot-rank other">4</span>
+                    <div class="hot-content">
+                        <h4 class="hot-title">【评测】Redmi K30S至尊纪念版使用一个月体验</h4>
+                        <p class="hot-meta">来自: 小米手机版块 | 作者: 评测达人 | 发布于: 2020-12-12</p>
+                    </div>
+                    <span class="hot-views">5.2万浏览</span>
+                </li>
+                <li class="hot-item">
+                    <span class="hot-rank other">5</span>
+                    <div class="hot-content">
+                        <h4 class="hot-title">【活动】年终回馈，参与讨论赢小米手环5</h4>
+                        <p class="hot-meta">来自: 活动专区 | 作者: 社区管理员 | 发布于: 2020-12-10</p>
+                    </div>
+                    <span class="hot-views">4.8万浏览</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="activity-container">
+            <h2 class="section-title">最新活动</h2>
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <span class="activity-tag">进行中</span>
+                    <h3 class="activity-title">小米11新品体验官招募</h3>
+                    <p class="activity-desc">抢先体验小米最新旗舰，参与产品讨论，提出宝贵建议，更有机会获得新品免单！名额有限，先到先得。</p>
+                    <p class="activity-time">活动时间: 2020.12.15 - 2020.12.31</p>
+                </div>
+                <div class="activity-card">
+                    <span class="activity-tag">即将开始</span>
+                    <h3 class="activity-title">年终积分兑换季</h3>
+                    <p class="activity-desc">社区积分双倍兑换好礼，小米手环、无线充电器、移动电源等你兑换，还有专属主题壁纸，限时开放，先到先得！</p>
+                    <p class="activity-time">活动时间: 2020.12.20 - 2021.01.10</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米社区 - 米粉交流、产品讨论、活动福利，小米官方社区</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

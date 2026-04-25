@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .auth-section {
+            background-color: #f5f5f5;
+            padding: 60px 0;
+            min-height: 500px;
+        }
+        .auth-container {
+            width: 854px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 0 34px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .auth-title {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 24px;
+            color: #333;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .auth-form {
+            padding: 40px 0;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .form-item {
+            margin-bottom: 20px;
+        }
+        .form-item label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+        .form-item input {
+            width: 100%;
+            height: 48px;
+            padding: 0 16px;
+            border: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #333;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+        .form-item input:focus {
+            outline: none;
+            border-color: #ff6700;
+        }
+        .form-item input::placeholder {
+            color: #b0b0b0;
+        }
+        .auth-btn {
+            width: 100%;
+            height: 48px;
+            background-color: #ff6700;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+        .auth-btn:hover {
+            background-color: #f25807;
+        }
+        .auth-links {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .auth-links a {
+            color: #ff6700;
+            text-decoration: none;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        .auth-links .sep {
+            color: #e0e0e0;
+            margin: 0 10px;
+        }
+        .error-message {
+            color: #f56700;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        .form-item.error .error-message {
+            display: block;
+        }
+        .form-item.error input {
+            border-color: #f56700;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="cart.html">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span id="cart-count">(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="login.html" class="login-link">登录</a><span class="sep">|</span>
+                <a href="register.html" class="register-link">注册</a><span class="sep">|</span>
+                <a href="" class="user-info" style="display:none;">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text" placeholder="搜索商品"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <span id="search-placeholder" style="color: #999; font-size: 12px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-section">
+        <div class="auth-container">
+            <h2 class="auth-title">注册小米账号</h2>
+            <form class="auth-form" id="register-form">
+                <div class="form-item" id="username-item">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名（至少3个字符）" autocomplete="username">
+                    <p class="error-message">用户名不能为空</p>
+                </div>
+                <div class="form-item" id="email-item">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" placeholder="请输入邮箱地址" autocomplete="email">
+                    <p class="error-message">请输入有效的邮箱地址</p>
+                </div>
+                <div class="form-item" id="password-item">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码（至少6位）" autocomplete="new-password">
+                    <p class="error-message">密码不能为空</p>
+                </div>
+                <div class="form-item" id="confirm-password-item">
+                    <label for="confirm-password">确认密码</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="请再次输入密码" autocomplete="new-password">
+                    <p class="error-message">两次输入的密码不一致</p>
+                </div>
+                <button type="submit" class="auth-btn">注册</button>
+                <div class="auth-links">
+                    <span>已有账号？</span>
+                    <a href="login.html">去登录</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - 小米10、小米CC9、Redmi Note 8，小米电视官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        function getStoredUsers() {
+            var users = localStorage.getItem('mi_users');
+            return users ? JSON.parse(users) : [];
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('mi_users', JSON.stringify(users));
+        }
+
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var username = document.getElementById('username').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirm-password').value;
+            
+            var usernameItem = document.getElementById('username-item');
+            var emailItem = document.getElementById('email-item');
+            var passwordItem = document.getElementById('password-item');
+            var confirmPasswordItem = document.getElementById('confirm-password-item');
+            
+            var isValid = true;
+            
+            usernameItem.classList.remove('error');
+            emailItem.classList.remove('error');
+            passwordItem.classList.remove('error');
+            confirmPasswordItem.classList.remove('error');
+            
+            if (!username) {
+                usernameItem.classList.add('error');
+                usernameItem.querySelector('.error-message').textContent = '用户名不能为空';
+                isValid = false;
+            } else if (username.length < 3) {
+                usernameItem.classList.add('error');
+                usernameItem.querySelector('.error-message').textContent = '用户名至少需要3个字符';
+                isValid = false;
+            }
+            
+            if (!email) {
+                emailItem.classList.add('error');
+                emailItem.querySelector('.error-message').textContent = '邮箱不能为空';
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailItem.classList.add('error');
+                emailItem.querySelector('.error-message').textContent = '请输入有效的邮箱地址';
+                isValid = false;
+            }
+            
+            if (!password) {
+                passwordItem.classList.add('error');
+                passwordItem.querySelector('.error-message').textContent = '密码不能为空';
+                isValid = false;
+            } else if (password.length < 6) {
+                passwordItem.classList.add('error');
+                passwordItem.querySelector('.error-message').textContent = '密码至少需要6位';
+                isValid = false;
+            }
+            
+            if (!confirmPassword) {
+                confirmPasswordItem.classList.add('error');
+                confirmPasswordItem.querySelector('.error-message').textContent = '请确认密码';
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                confirmPasswordItem.classList.add('error');
+                confirmPasswordItem.querySelector('.error-message').textContent = '两次输入的密码不一致';
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            var users = getStoredUsers();
+            
+            if (users.some(function(u) { return u.username === username; })) {
+                usernameItem.classList.add('error');
+                usernameItem.querySelector('.error-message').textContent = '用户名已存在';
+                return;
+            }
+            
+            if (users.some(function(u) { return u.email === email; })) {
+                emailItem.classList.add('error');
+                emailItem.querySelector('.error-message').textContent = '该邮箱已被注册';
+                return;
+            }
+            
+            var newUser = {
+                id: Date.now(),
+                username: username,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            saveUsers(users);
+            
+            alert('注册成功！请登录');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
