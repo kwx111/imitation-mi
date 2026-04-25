@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小米路由器 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .page-banner p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+        }
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .product-section {
+            background-color: #f5f5f5;
+            padding: 20px 0 60px;
+        }
+        .product-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6700;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .product-card {
+            width: 296px;
+            height: 380px;
+            background-color: #fff;
+            margin-bottom: 14px;
+            padding: 20px 0;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .product-card .flag {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 20px;
+            font-size: 12px;
+            line-height: 20px;
+            color: #fff;
+        }
+        .product-card .flag.new {
+            background-color: #83c44e;
+        }
+        .product-card .flag.hot {
+            background-color: #e53935;
+        }
+        .product-card .flag.sale {
+            background-color: #ff6700;
+        }
+        .product-card img {
+            width: 160px;
+            height: 140px;
+            margin-bottom: 18px;
+            object-fit: contain;
+        }
+        .product-card .product-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .product-card .product-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .product-card .product-price {
+            font-size: 14px;
+            color: #ff6700;
+        }
+        .product-card .product-price del {
+            color: #b0b0b0;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .product-card .review-count {
+            font-size: 12px;
+            color: #757575;
+            margin-top: 5px;
+        }
+        .feature-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .feature-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .feature-item {
+            width: 296px;
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item i {
+            font-size: 48px;
+            color: #3f51b5;
+            margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            font-size: 12px;
+            color: #616161;
+            line-height: 1.8;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        .nav-item.current .link {
+            color: #ff6700 !important;
+        }
+        .category-section {
+            background-color: #fff;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+        .category-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .category-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .category-card {
+            width: 390px;
+            height: 100px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+            border: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .category-card:hover {
+            border-color: #3f51b5;
+        }
+        .category-card .category-icon {
+            font-size: 32px;
+            margin-right: 15px;
+        }
+        .category-card .category-text h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .category-card .category-text p {
+            font-size: 12px;
+            color: #616161;
+        }
+        .speed-banner {
+            width: 1226px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 30px 40px;
+            color: #fff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .speed-banner .speed-item {
+            text-align: center;
+        }
+        .speed-banner .speed-item .speed-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .speed-banner .speed-item .speed-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        .speed-banner .speed-item .speed-unit {
+            font-size: 14px;
+            margin-left: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span>(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="">登录</a><span class="sep">|</span>
+                <a href="">注册</a><span class="sep">|</span>
+                <a href="">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z current">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form" id="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <a href="" class="hot-left">小米9 Pro 5G</a>
+                    <a href="" class="hot-right">Redmi Note 8</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">/</span>
+        <span>路由器</span>
+    </div>
+
+    <div class="page-banner">
+        <h1>小米路由器</h1>
+        <p>极速网络，稳定连接，打造全屋智能互联中心</p>
+    </div>
+
+    <div class="category-section">
+        <div class="category-container">
+            <h2 class="section-title">产品系列</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">📡</div>
+                    <div class="category-text">
+                        <h3>WiFi 6 旗舰</h3>
+                        <p>新一代WiFi技术，极速体验</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🏠</div>
+                    <div class="category-text">
+                        <h3>Mesh 分布式</h3>
+                        <p>大户型覆盖，无死角</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💰</div>
+                    <div class="category-text">
+                        <h3>高性价比</h3>
+                        <p>入门首选，稳定可靠</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="speed-banner">
+        <div class="speed-item">
+            <div class="speed-value">600<span class="speed-unit">Mbps</span></div>
+            <div class="speed-label">2.4GHz 速率</div>
+        </div>
+        <div class="speed-item">
+            <div class="speed-value">2402<span class="speed-unit">Mbps</span></div>
+            <div class="speed-label">5GHz 速率</div>
+        </div>
+        <div class="speed-item">
+            <div class="speed-value">6<span class="speed-unit">根</span></div>
+            <div class="speed-label">高增益天线</div>
+        </div>
+        <div class="speed-item">
+            <div class="speed-value">AIoT<span class="speed-unit"></span></div>
+            <div class="speed-label">智能设备秒连</div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">热门推荐</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="flag hot">热门</div>
+                    <img src="images/小米AIoT路由器 AX3600.webp" alt="小米AIoT路由器 AX3600">
+                    <h3 class="product-name">小米AIoT路由器 AX3600</h3>
+                    <p class="product-desc">WiFi 6 技术 | 600Mbps+2402Mbps<br>AIoT智能天线 | 游戏加速</p>
+                    <p class="product-price">599元</p>
+                    <p class="review-count">已有 25680 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/Redmi路由器AC2100.webp" alt="Redmi路由器AC2100">
+                    <h3 class="product-name">Redmi路由器AC2100</h3>
+                    <p class="product-desc">2100M双频 | 6根高增益天线<br>千兆端口 | 游戏加速</p>
+                    <p class="product-price">169元</p>
+                    <p class="review-count">已有 18560 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag sale">特惠</div>
+                    <img src="images/小米路由器AC2100.webp" alt="小米路由器AC2100">
+                    <h3 class="product-name">小米路由器AC2100</h3>
+                    <p class="product-desc">2100M双频 | 4天线设计<br>千兆端口 | 稳定穿墙</p>
+                    <p class="product-price">229元 <del>249元</del></p>
+                    <p class="review-count">已有 35890 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag hot">热门</div>
+                    <img src="images/小米路由器 Mesh.jpg" alt="小米路由器 Mesh">
+                    <h3 class="product-name">小米路由器 Mesh</h3>
+                    <p class="product-desc">分布式路由 | 大户型覆盖<br>千兆双频 | 自动组网</p>
+                    <p class="product-price">999元</p>
+                    <p class="review-count">已有 12560 人评价</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">WiFi 6 旗舰系列</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/小米AIoT路由器 AX3600.webp" alt="小米AIoT路由器 AX3600">
+                    <h3 class="product-name">小米AIoT路由器 AX3600</h3>
+                    <p class="product-desc">WiFi 6 | 3000Mbps速率 | 6天线</p>
+                    <p class="product-price">599元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米AIoT路由器 AX3600.webp" alt="小米路由器AX6000">
+                    <h3 class="product-name">小米路由器AX6000</h3>
+                    <p class="product-desc">WiFi 6增强版 | 6000Mbps | 2.5G网口</p>
+                    <p class="product-price">599元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米AIoT路由器 AX3600.webp" alt="小米路由器AX9000">
+                    <h3 class="product-name">小米路由器AX9000</h3>
+                    <p class="product-desc">WiFi 6增强版 | 9000Mbps | 三频</p>
+                    <p class="product-price">999元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redmi路由器AC2100.webp" alt="Redmi路由器AX6">
+                    <h3 class="product-name">Redmi路由器AX6</h3>
+                    <p class="product-desc">WiFi 6 | 3000Mbps | 6天线</p>
+                    <p class="product-price">299元</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">Mesh 分布式系列</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/小米路由器 Mesh.jpg" alt="小米路由器 Mesh">
+                    <h3 class="product-name">小米路由器 Mesh（双支装）</h3>
+                    <p class="product-desc">分布式路由 | 千兆双频 | 自动组网</p>
+                    <p class="product-price">999元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米路由器 Mesh.jpg" alt="小米路由器AX1800 Mesh">
+                    <h3 class="product-name">小米路由器AX1800 Mesh</h3>
+                    <p class="product-desc">WiFi 6 | 分布式 | 1800Mbps</p>
+                    <p class="product-price">399元/台</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米路由器4A 千兆版.jpg" alt="小米WiFi6路由器Mesh版">
+                    <h3 class="product-name">小米WiFi6路由器 Mesh版</h3>
+                    <p class="product-desc">WiFi 6 | 双频合一 | 一键Mesh</p>
+                    <p class="product-price">299元/台</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米路由器 Mesh.jpg" alt="Redmi路由器AC2100 Mesh">
+                    <h3 class="product-name">Redmi路由器AC2100 Mesh</h3>
+                    <p class="product-desc">2100M | 双频合一 | 一键Mesh</p>
+                    <p class="product-price">169元/台</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">高性价比系列</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/小米路由器4A 千兆版.jpg" alt="小米路由器4A 千兆版">
+                    <h3 class="product-name">小米路由器4A 千兆版</h3>
+                    <p class="product-desc">千兆端口 | 双频合一 | 四天线</p>
+                    <p class="product-price">129元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米路由器4C.jpg" alt="小米路由器4C">
+                    <h3 class="product-name">小米路由器4C</h3>
+                    <p class="product-desc">300M | 四天线 | 智能管理</p>
+                    <p class="product-price">69元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redmi路由器AC2100.webp" alt="Redmi路由器AC2100">
+                    <h3 class="product-name">Redmi路由器AC2100</h3>
+                    <p class="product-desc">2100M双频 | 六天线 | 千兆端口</p>
+                    <p class="product-price">169元</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/小米路由器AC2100.webp" alt="小米路由器AC2100">
+                    <h3 class="product-name">小米路由器AC2100</h3>
+                    <p class="product-desc">2100M双频 | 四天线 | 千兆端口</p>
+                    <p class="product-price">229元</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feature-section">
+        <div class="feature-container">
+            <h2 class="section-title">小米路由器特色</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="iconfont">⚡</i>
+                    <h3>极速体验</h3>
+                    <p>采用最新WiFi 6技术，传输速率大幅提升，多设备连接依然流畅，游戏视频不卡顿。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🏠</i>
+                    <h3>全屋覆盖</h3>
+                    <p>高增益天线搭配波束成形技术，信号穿墙能力强，Mesh分布式路由实现大户型无死角覆盖。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🤖</i>
+                    <h3>智能互联</h3>
+                    <p>AIoT智能天线，一键发现并连接小米智能设备，打造全屋智能中心，让智能生活更简单。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🎮</i>
+                    <h3>游戏加速</h3>
+                    <p>内置游戏加速引擎，智能识别游戏数据，优先保障游戏带宽，低延迟，高帧率，畅玩无阻。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - 小米路由器AX3600、Redmi路由器AC2100、小米Mesh路由器，小米官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

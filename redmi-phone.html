@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redmi红米手机 - 小米商城</title>
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="font/iconfont.css">
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, #ff6700 0%, #ff9800 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .page-banner p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+        }
+        .breadcrumb {
+            width: 1226px;
+            margin: 0 auto;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #616161;
+        }
+        .breadcrumb a {
+            color: #616161;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #ff6700;
+        }
+        .breadcrumb .sep {
+            margin: 0 5px;
+            color: #b0b0b0;
+        }
+        .product-section {
+            background-color: #f5f5f5;
+            padding: 20px 0 60px;
+        }
+        .product-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6700;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .product-card {
+            width: 296px;
+            height: 380px;
+            background-color: #fff;
+            margin-bottom: 14px;
+            padding: 20px 0;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .product-card .flag {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 20px;
+            font-size: 12px;
+            line-height: 20px;
+            color: #fff;
+        }
+        .product-card .flag.new {
+            background-color: #83c44e;
+        }
+        .product-card .flag.hot {
+            background-color: #e53935;
+        }
+        .product-card .flag.sale {
+            background-color: #ff6700;
+        }
+        .product-card img {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 18px;
+        }
+        .product-card .product-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .product-card .product-desc {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+        }
+        .product-card .product-price {
+            font-size: 14px;
+            color: #ff6700;
+        }
+        .product-card .product-price del {
+            color: #b0b0b0;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .product-card .review-count {
+            font-size: 12px;
+            color: #757575;
+            margin-top: 5px;
+        }
+        .feature-section {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .feature-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .feature-item {
+            width: 296px;
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item i {
+            font-size: 48px;
+            color: #ff6700;
+            margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            font-size: 12px;
+            color: #616161;
+            line-height: 1.8;
+        }
+        .page-footer {
+            background-color: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-container {
+            width: 1226px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-container p {
+            font-size: 12px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        .nav-item.current .link {
+            color: #ff6700 !important;
+        }
+        .series-section {
+            background-color: #fff;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+        .series-container {
+            width: 1226px;
+            margin: 0 auto;
+        }
+        .series-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .series-card {
+            width: 390px;
+            height: 120px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+            border: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #333;
+            transition: all 0.3s;
+        }
+        .series-card:hover {
+            border-color: #ff6700;
+            color: #ff6700;
+        }
+        .series-card span {
+            font-size: 14px;
+            color: #616161;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-topbar">
+        <div class="container">
+            <div class="top-nav">
+                <a href="index.html">小米商城</a><span class="sep">|</span>
+                <a href="">MIUI</a><span class="sep">|</span>
+                <a href="">IoT</a><span class="sep">|</span>
+                <a href="">云服务</a><span class="sep">|</span>
+                <a href="">金融</a><span class="sep">|</span>
+                <a href="">有品</a><span class="sep">|</span>
+                <a href="">小爱开放平台</a><span class="sep">|</span>
+                <a href="">企业团购</a><span class="sep">|</span>
+                <a href="">资质证照</a><span class="sep">|</span>
+                <a href="">协议规则</a><span class="sep">|</span>
+                <a href="">下载app</a><span class="sep">|</span>
+                <a href="">Select location</a>
+            </div>
+            <div class="topbar-cart">
+                <a class="a-menu" href="">
+                    <i class="iconfont icon-gouwuche"></i>购物车
+                    <span>(0)</span>
+                </a>
+                <div class="cart-menu">
+                    <span></span>
+                </div>
+            </div>
+            <div class="topbar-info">
+                <a href="">登录</a><span class="sep">|</span>
+                <a href="">注册</a><span class="sep">|</span>
+                <a href="">消息通知</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-header">
+        <div class="container">
+            <div class="header-logo">
+                <a class="logo" href="index.html"></a>
+            </div>
+            <div class="header-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="xiaomi-phone.html"><span>小米手机</span></a>
+                    </li>
+                    <li class="nav-item nav-z current">
+                        <a class="link" href="redmi-phone.html"><span>Redmi 红米</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="tv.html"><span>电视</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="laptop.html"><span>笔记本</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="appliance.html"><span>家电</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="router.html"><span>路由器</span></a>
+                    </li>
+                    <li id="nav-item" class="nav-item nav-z">
+                        <a class="link" href="smart-hardware.html"><span>智能硬件</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="service.html"><span>服务</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="link" href="community.html"><span>社区</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="header-search">
+                <form action="" class="search-form" id="search-form">
+                    <label for="">站内搜索</label>
+                    <input type="search" id="search" class="search-text"/>
+                    <input type="submit" id="searchbtn" value="&#xe608;" class="search-btn iconfont">
+                </form>
+                <div id="searchhot" class="search-hot-word" style="display:block">
+                    <a href="" class="hot-left">小米9 Pro 5G</a>
+                    <a href="" class="hot-right">Redmi Note 8</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">/</span>
+        <span>Redmi 红米</span>
+    </div>
+
+    <div class="page-banner">
+        <h1>Redmi 红米</h1>
+        <p>旗舰性能，中端价格，为年轻人打造的高性能手机</p>
+    </div>
+
+    <div class="series-section">
+        <div class="series-container">
+            <h2 class="section-title">产品系列</h2>
+            <div class="series-grid">
+                <div class="series-card">
+                    <strong>K系列</strong><span>旗舰性能</span>
+                </div>
+                <div class="series-card">
+                    <strong>Note系列</strong><span>中端标杆</span>
+                </div>
+                <div class="series-card">
+                    <strong>数字系列</strong><span>入门首选</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">K系列 - 旗舰性能</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/Redmi30Pro.webp" alt="Redmi K30 Pro">
+                    <h3 class="product-name">Redmi K30 Pro</h3>
+                    <p class="product-desc">骁龙865处理器 | 弹出式全面屏</p>
+                    <p class="product-price">2999元</p>
+                    <p class="review-count">已有 15680 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag hot">热门</div>
+                    <img src="images/Redmi30Pro1.webp" alt="Redmi K30Pro 变焦版">
+                    <h3 class="product-name">Redmi K30Pro 变焦版</h3>
+                    <p class="product-desc">骁龙865 | 30倍变焦 | 8K视频</p>
+                    <p class="product-price">3799元</p>
+                    <p class="review-count">已有 9850 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag sale">特惠</div>
+                    <img src="images/Redmi30.webp" alt="Redmi k30">
+                    <h3 class="product-name">Redmi k30</h3>
+                    <p class="product-desc">120Hz流速屏 | 6400万四摄</p>
+                    <p class="product-price">1699元 <del>1899元</del></p>
+                    <p class="review-count">已有 25680 人评价</p>
+                </div>
+                <div class="product-card">
+                    <div class="flag new">新品</div>
+                    <img src="images/Redmi305g.webp" alt="Redmi K30 5G">
+                    <h3 class="product-name">Redmi K30 5G</h3>
+                    <p class="product-desc">双模5G | 120Hz流速屏 | 6400万</p>
+                    <p class="product-price">1999元</p>
+                    <p class="review-count">已有 18920 人评价</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">Note系列 - 中端标杆</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/Redminote8.webp" alt="RedmiNote 8">
+                    <h3 class="product-name">RedmiNote 8</h3>
+                    <p class="product-desc">4800万四摄 | 骁龙665</p>
+                    <p class="product-price">899元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redminote8.webp" alt="RedmiNote 8 Pro">
+                    <h3 class="product-name">RedmiNote 8 Pro</h3>
+                    <p class="product-desc">6400万全场景四摄 | 液冷游戏芯</p>
+                    <p class="product-price">1199元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redmi30.webp" alt="Redmi Note 9">
+                    <h3 class="product-name">Redmi Note 9</h3>
+                    <p class="product-desc">5000mAh大电池 | 18W快充</p>
+                    <p class="product-price">999元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redmi305g.webp" alt="Redmi Note 9 Pro">
+                    <h3 class="product-name">Redmi Note 9 Pro</h3>
+                    <p class="product-desc">一亿像素 | 骁龙750G | 120Hz</p>
+                    <p class="product-price">1599元起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="product-container">
+            <h2 class="section-title">数字系列 - 入门首选</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/RedmiA8.webp" alt="Redmi A8">
+                    <h3 class="product-name">Redmi A8</h3>
+                    <p class="product-desc">5000mAh大电池 | 人脸解锁</p>
+                    <p class="product-price">599元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/RedmiA8.webp" alt="Redmi 8A">
+                    <h3 class="product-name">Redmi 8A</h3>
+                    <p class="product-desc">5000mAh | 骁龙439 | 18W快充</p>
+                    <p class="product-price">699元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redmi30.webp" alt="Redmi 9">
+                    <h3 class="product-name">Redmi 9</h3>
+                    <p class="product-desc">5020mAh | 1080P全高清 | 全场景AI四摄</p>
+                    <p class="product-price">799元起</p>
+                </div>
+                <div class="product-card">
+                    <img src="images/Redmi305g.webp" alt="Redmi 9A">
+                    <h3 class="product-name">Redmi 9A</h3>
+                    <p class="product-desc">5000mAh大电量 | 人脸解锁</p>
+                    <p class="product-price">599元起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feature-section">
+        <div class="feature-container">
+            <h2 class="section-title">为什么选择Redmi</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="iconfont">💰</i>
+                    <h3>极致性价比</h3>
+                    <p>坚持高端产品大众化，让每个人都能享受科技带来的美好生活。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">⚡</i>
+                    <h3>越级体验</h3>
+                    <p>旗舰配置下放，中端价格享受旗舰体验，每一分钱都花在刀刃上。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">🔋</i>
+                    <h3>大电池长续航</h3>
+                    <p>全系标配大容量电池，告别电量焦虑，让您随时随地畅享无忧。</p>
+                </div>
+                <div class="feature-item">
+                    <i class="iconfont">📷</i>
+                    <h3>高品质影像</h3>
+                    <p>高像素主摄搭配多摄系统，无论是白天黑夜都能拍出好照片。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div class="footer-container">
+            <p>小米商城 - Redmi K30、Redmi Note 8、Redmi 8A，小米电视官方网站</p>
+            <p>©2020 小米科技有限责任公司 版权所有</p>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
